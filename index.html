@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arlo Intros — Not more clients. Better ones.</title>
+<meta name="description" content="Arlo books introduction calls between accounting firms and business owners who fit: above your minimum, inside your niche, screened before they reach your calendar.">
+<meta property="og:title" content="Arlo Intros — Not more clients. Better ones.">
+<meta property="og:description" content="Introduction calls for accounting firms, with business owners who fit. Above your minimum, inside your niche, screened first.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231A2BFF'/%3E%3Cpath d='M15 34l12 12 22-28' stroke='%23fff' stroke-width='8' fill='none'/%3E%3C/svg%3E">
+<script>(function(){var c="js";try{if(sessionStorage.getItem("arlo"))c+=" seen";sessionStorage.setItem("arlo","1")}catch(e){}document.documentElement.className=c})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --trk:rgba(10,10,10,.5); --thb:var(--ink);
+  --paper:#F2F2F0; --ink:#0A0A0A; --blue:#1A2BFF; --blue-l:#7D88FF; --mute:#8B8B88; --body:#3d3d3b;
+  --line:rgba(10,10,10,.16); --line-inv:rgba(242,242,240,.18);
+  --pad:clamp(18px,3.2vw,48px);
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --sans:"Archivo",system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --d:1.02s;
+}
+.seen{--d:.05s}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.45;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--blue);color:#fff}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.display{font-stretch:62%;font-weight:800;text-transform:uppercase;line-height:.84;letter-spacing:-.012em}
+.blue{color:var(--blue)}
+
+/* film grain + column rules */
+body::before{content:"";position:fixed;inset:0;z-index:150;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{content:"";position:fixed;top:0;bottom:0;left:var(--pad);right:var(--pad);z-index:40;pointer-events:none;background-image:linear-gradient(to right,rgba(128,128,128,.13) 1px,transparent 1px);background-size:25% 100%}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:200;background:var(--ink);color:var(--paper);display:grid;place-items:center;pointer-events:none;animation:introOut .75s cubic-bezier(.76,0,.24,1) .85s forwards}
+.intro b{display:block;overflow:hidden;font-stretch:62%;font-weight:900;font-size:clamp(6rem,26vw,26rem);line-height:.8}
+.intro b span{display:block;animation:rise .7s var(--ease) both}
+.intro i{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--blue);transform-origin:left;transform:scaleX(0);animation:load .85s cubic-bezier(.6,0,.2,1) forwards}
+.intro em{position:absolute;left:var(--pad);bottom:22px;font-style:normal}
+.seen .intro{display:none}
+@keyframes introOut{to{transform:translateY(-101%)}}
+@keyframes load{to{transform:scaleX(1)}}
+@keyframes rise{from{transform:translateY(108%)}to{transform:none}}
+
+/* ticker */
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:9px 0;animation:tick 40s linear infinite}
+.ticker span{margin:0 22px}
+.ticker i{font-style:normal;color:var(--blue-l)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);background:rgba(242,242,240,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.prog{position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--blue);transform-origin:left;transform:scaleX(0)}
+.logo{font-stretch:62%;font-weight:900;font-size:30px;line-height:1;display:flex;align-items:flex-start;gap:6px;transition:font-stretch .5s var(--ease)}
+.logo:hover{font-stretch:110%}
+.logo sup{font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.08em;margin-top:3px;font-stretch:100%}
+nav ul{display:flex;gap:30px;list-style:none}
+nav ul a{position:relative;padding-left:0;transition:padding .3s var(--ease),color .3s}
+nav ul a::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--blue);transform:scale(0);transition:transform .3s var(--ease)}
+nav ul a.act{padding-left:13px;color:var(--blue)}
+nav ul a.act::before{transform:scale(1)}
+nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.7,0,.2,1)}
+nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:13px 18px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;transition:background .25s,color .25s,border-color .25s;will-change:transform}
+.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn .arr{display:inline-block;transition:transform .25s}
+.btn:hover .arr{transform:translate(3px,-3px)}
+
+/* hero */
+.hero{position:relative;padding:clamp(28px,5vw,64px) var(--pad) 0}
+.hero-meta{display:flex;justify-content:space-between;gap:20px;margin-bottom:clamp(14px,2vw,26px)}
+.hero-meta .tax b{color:var(--blue);font-weight:700}
+.hero h1{font-size:clamp(4.1rem,16.2vw,19rem);cursor:default}
+.line{display:block;overflow:hidden;padding-top:.05em}
+.hero .line>span{display:block;animation:rise 1s var(--ease) var(--d) both}
+.hero .line:nth-child(2)>span{animation-delay:calc(var(--d) + .09s)}
+.hero .line:nth-child(3)>span{animation-delay:calc(var(--d) + .18s)}
+.ch{display:inline-block;transition:font-stretch .45s ease-out}
+.badge,.badge-core{position:absolute;right:calc(var(--pad) + 1vw);top:clamp(70px,9vw,150px);width:clamp(92px,12.5vw,190px);aspect-ratio:1}
+.badge{animation:spin 22s linear infinite}
+.badge text{font-family:var(--mono);font-size:6px;letter-spacing:0;font-weight:500;fill:var(--ink)}
+.badge-core{display:grid;place-items:center;font-stretch:62%;font-weight:900;font-size:clamp(22px,3.3vw,50px);color:var(--blue)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-foot{display:grid;grid-template-columns:1fr minmax(0,560px);gap:40px;align-items:end;margin-top:clamp(26px,4vw,56px);padding-bottom:clamp(30px,4.5vw,60px)}
+.hero-foot p{font-size:clamp(17px,1.5vw,21px);line-height:1.42;max-width:38ch}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.spec{display:grid;gap:0;max-width:380px}
+.spec div{display:grid;grid-template-columns:74px 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.spec div:last-child{border-bottom:1px solid var(--line)}
+.spec dt{color:var(--mute)}
+
+/* call sheet */
+.sheet{margin:0 var(--pad);border:1px solid var(--ink);background:#fff;position:relative;z-index:41}
+.sheet-head{display:flex;justify-content:space-between;gap:16px;padding:11px 16px;background:var(--ink);color:var(--paper)}
+.sheet-head span:last-child{color:var(--blue-l)}
+.row{display:grid;grid-template-columns:118px 1.5fr 1.15fr 150px 132px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px}
+.row:last-child{border-bottom:0}
+.row>div{padding:15px 16px;border-right:1px solid var(--line);min-width:0}
+.row>div:last-child{border-right:0}
+.row.h{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.row.h>div{padding:9px 16px}
+.row.e{transition:background .3s}
+.row.e:not(.out):hover{background:#f0f1ff}
+.js .row.e{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s,background .3s}
+.js .row.e.in{opacity:1;transform:none}
+.who{font-family:var(--sans);font-size:16px;font-weight:600}
+.checks{letter-spacing:.34em;color:var(--blue);font-weight:700}
+.stamp{display:inline-block;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border:1.5px solid var(--blue);color:var(--blue);transform:rotate(-3deg)}
+.js .stamp{transform:rotate(-3deg) scale(1.7);opacity:0;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.js .row.in .stamp{transform:rotate(-3deg) scale(1);opacity:1;transition-delay:.45s}
+.row.out{color:var(--mute)}
+.row.out .who{font-weight:500;text-decoration:line-through;text-decoration-thickness:1px}
+.row.out .checks{color:var(--mute)}
+.row.out .stamp{border-color:var(--mute);color:var(--mute);transform:none!important}
+.sheet-note{margin:10px var(--pad) 0;color:var(--mute)}
+
+/* sections */
+section{padding:clamp(72px,10vw,150px) var(--pad);position:relative}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid currentColor;padding-top:14px;margin-bottom:clamp(34px,5vw,72px)}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .h2l .line>span{display:block;transform:translateY(108%);transition:transform 1s var(--ease)}
+.js .h2l .line:nth-child(2)>span{transition-delay:.08s}.js .h2l .line:nth-child(3)>span{transition-delay:.16s}
+.js .h2l.in .line>span{transform:none}
+.h2l .line>span{display:block}
+
+/* problem */
+.prob{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,90px);align-items:start}
+.fill{font-stretch:78%;font-weight:700;font-size:clamp(1.9rem,4.5vw,4.9rem);line-height:1.02;letter-spacing:-.022em}
+.js .fill span{opacity:.13;transition:opacity .25s linear}
+.js .fill span.on{opacity:1}
+.fill em{font-style:normal;color:var(--blue)}
+.inbox{border:1px solid var(--ink);background:#fff;position:relative;z-index:41}
+.inbox-head{display:flex;justify-content:space-between;padding:10px 14px;background:var(--ink);color:var(--paper)}
+.msg{position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:13px 14px;border-bottom:1px solid var(--line);transition:background .5s,color .5s}
+.msg:last-child{border-bottom:0}
+.msg b{font-weight:600;font-size:15.5px;line-height:1.25;grid-column:1}
+.msg .tag{grid-column:2;grid-row:1;align-self:center;font-size:10px;color:var(--mute);opacity:0;transition:opacity .4s .2s}
+.msg b span{background:linear-gradient(currentColor,currentColor) 0 56%/0 1px no-repeat;transition:background-size .6s cubic-bezier(.7,0,.2,1)}
+.msg.x{color:var(--mute)}
+.msg.x b span{background-size:100% 1px}
+.msg.x .tag,.msg.on .tag{opacity:1}
+.msg.on{background:var(--blue);color:#fff}
+.msg.on .tag{color:#fff;font-weight:700}
+
+/* filter */
+.dark{background:var(--ink);color:var(--paper);--trk:rgba(242,242,240,.5);--thb:var(--paper)}
+.filter-top{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:34px}
+.filter-top h2{font-size:clamp(3rem,9.2vw,10.5rem)}
+.count{text-align:right}
+.count b{display:block;font-stretch:62%;font-weight:800;font-size:clamp(3.4rem,8.6vw,9.6rem);line-height:.84;font-variant-numeric:tabular-nums}
+.count b i{font-style:normal;color:var(--blue-l)}
+.dial{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;padding:16px 0 20px;border-top:1px solid var(--line-inv)}
+.dial output{font-stretch:62%;font-weight:800;font-size:clamp(26px,3vw,44px);line-height:1;min-width:6.2ch;text-align:right;font-variant-numeric:tabular-nums}
+.dial output small{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;margin-left:6px;color:rgba(242,242,240,.6)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;cursor:ew-resize}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--trk)}
+input[type=range]::-moz-range-track{height:1px;background:var(--trk)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-13px;background:var(--blue);border:2px solid var(--thb);border-radius:0;transition:transform .2s}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--blue);border:2px solid var(--thb);border-radius:0}
+input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-webkit-slider-thumb{transform:scale(1.18) rotate(45deg)}
+input[type=range]:focus{outline:none}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);border-top:1px solid var(--line-inv);border-left:1px solid var(--line-inv)}
+.cell{position:relative;aspect-ratio:1.28;border-right:1px solid var(--line-inv);border-bottom:1px solid var(--line-inv);padding:9px;font-family:var(--mono);font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:background .45s,color .45s}
+.cell .top{display:flex;justify-content:space-between;gap:6px}
+.cell em{font-style:normal;font-weight:700}
+.cell .lbl{font-style:normal}
+.cell small{font-size:inherit;opacity:0;transition:opacity .35s}
+.cell::after{content:"";position:absolute;left:-10%;top:50%;width:120%;height:1px;background:var(--paper);opacity:.5;transform:rotate(-38deg) scaleX(0);transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.cell.no{color:rgba(242,242,240,.36)}
+.cell.no::after{transform:rotate(-38deg) scaleX(1)}
+.cell.no small,.cell.yes small{opacity:1}
+.cell.yes{background:var(--blue);color:#fff}
+.cell.yes small{font-weight:700}
+.filter-foot{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:38px;align-items:start}
+.filter-foot p{font-size:clamp(17px,1.5vw,21px);max-width:42ch}
+.filter-foot .mono{color:rgba(242,242,240,.5);text-align:right}
+
+/* method */
+.step{display:grid;grid-template-columns:90px minmax(0,1.05fr) minmax(0,1fr) 40px;gap:24px;align-items:center;padding:clamp(22px,3vw,40px) clamp(10px,1.4vw,22px);border-bottom:1px solid var(--ink);position:relative;z-index:41;transition:background .35s,color .35s,padding .35s cubic-bezier(.2,.8,.2,1)}
+.step:first-of-type{border-top:1px solid var(--ink)}
+.step h3{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(2rem,5.2vw,5.6rem);line-height:.88;transition:font-stretch .5s var(--ease)}
+.step p{font-size:clamp(15.5px,1.25vw,18.5px);max-width:40ch}
+.step .go{font-size:26px;text-align:right;transition:transform .35s}
+.step:hover{background:var(--blue);color:#fff;padding-left:clamp(18px,2.6vw,44px)}
+.step:hover h3{font-stretch:74%}
+.step:hover .go{transform:translate(4px,-4px)}
+
+/* band */
+.band{overflow:hidden;white-space:nowrap;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:.34em 0 .28em;font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(2.3rem,5.6vw,6rem);line-height:1}
+.band-in{display:inline-block;animation:tick 55s linear infinite}
+.band:hover .band-in{animation-play-state:paused}
+.band span{margin-right:.34em}
+.band i{font-style:normal;color:var(--blue);margin-right:.34em}
+
+/* t-account */
+.tacc-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.6fr);gap:clamp(30px,6vw,110px);align-items:end;margin-bottom:clamp(30px,4vw,56px)}
+.tacc-top h2{font-size:clamp(3rem,8vw,9rem)}
+.tacc-top p{font-size:clamp(17px,1.5vw,21px);max-width:34ch}
+.tacc{display:grid;grid-template-columns:1.3fr .7fr;border-top:4px solid var(--ink);position:relative;z-index:41;background:var(--paper)}
+.tacc>div:first-child{border-right:4px solid var(--ink)}
+.tacc h3{display:flex;justify-content:space-between;gap:12px;padding:13px 18px;border-bottom:1px solid var(--ink);font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.tacc h3 span:last-child{color:var(--mute);font-weight:500}
+.tacc ol{list-style:none}
+.tacc li{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:15px 18px;border-bottom:1px solid var(--line);transition:background .3s,color .3s,padding .35s var(--ease)}
+.tacc li:hover{background:var(--ink);color:var(--paper);padding-left:26px}
+.tacc li:hover small{color:rgba(242,242,240,.7)}
+.tacc li .mono{color:var(--mute);padding-top:5px}
+.tacc li b{display:block;font-stretch:78%;font-weight:700;font-size:clamp(19px,1.9vw,27px);letter-spacing:-.014em;line-height:1.1}
+.tacc li small{display:block;font-size:14.5px;color:var(--body);margin-top:3px}
+.tacc .you li b{color:var(--blue)}
+.tacc .you li:hover b{color:var(--blue-l)}
+.thatsit{padding:26px 18px 0;font-size:clamp(3rem,6.4vw,7rem);color:rgba(10,10,10,.12)}
+
+/* math */
+.math{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,6vw,110px);align-items:end}
+.math h2{font-size:clamp(3rem,7.6vw,8.6rem);margin-bottom:34px}
+.knob{padding:14px 0 8px;border-top:1px solid var(--line)}
+.knob:last-of-type{border-bottom:1px solid var(--line)}
+.knob label{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.knob output{font-family:var(--sans);font-stretch:62%;font-weight:800;font-size:30px;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.result{background:var(--ink);color:var(--paper);padding:clamp(22px,3vw,42px);position:relative;z-index:41}
+.result .mono{color:rgba(242,242,240,.62)}
+.result>b{display:block;font-stretch:62%;font-weight:800;font-size:clamp(4rem,10.5vw,11.5rem);line-height:.86;font-variant-numeric:tabular-nums;margin:12px 0 22px;color:#fff}
+.per{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid var(--line-inv);padding-top:16px}
+.per strong{font-stretch:62%;font-weight:800;font-size:clamp(30px,3.6vw,56px);line-height:1;color:var(--blue-l);font-variant-numeric:tabular-nums}
+.result .note{margin-top:22px}
+
+/* standard */
+.std{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,110px)}
+.std-l{position:sticky;top:110px;align-self:start}
+.std-l h2{font-size:clamp(3rem,8vw,9rem);margin-bottom:26px}
+.std-l p{font-size:clamp(17px,1.5vw,21px);max-width:30ch}
+.chk{display:grid;grid-template-columns:52px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.chk:first-child{border-top:1px solid var(--line)}
+.box{width:40px;height:40px;border:1.5px solid var(--ink);display:grid;place-items:center;transition:background .4s,border-color .4s}
+.box svg{width:22px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .45s .15s}
+.chk.in .box,.no-js .box{background:var(--blue);border-color:var(--blue)}
+.chk.in .box svg,.no-js .box svg{stroke-dashoffset:0}
+.chk h4{font-stretch:78%;font-weight:700;font-size:clamp(20px,2.1vw,30px);line-height:1.08;letter-spacing:-.015em;margin-bottom:6px}
+.chk p{color:var(--body);max-width:44ch}
+.free{margin-top:30px;padding:20px 22px;background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;position:relative;z-index:41}
+.free b{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(24px,2.8vw,40px);line-height:.9}
+
+/* handoff */
+.hand{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,110px);align-items:center}
+.hand h2{font-size:clamp(3rem,7.6vw,8.6rem);margin-bottom:28px}
+.hand p{font-size:clamp(17px,1.5vw,21px);max-width:36ch;color:rgba(242,242,240,.82)}
+.ticket-wrap{perspective:1200px;display:grid;place-items:center;position:relative;z-index:41}
+.ticket{width:min(470px,100%);background:#fff;color:var(--ink);font-family:var(--mono);font-size:12.5px;transform:rotate(-2.5deg);transition:transform .5s var(--ease);box-shadow:0 40px 80px -30px rgba(26,43,255,.55);-webkit-mask:radial-gradient(circle 11px at 0 78px,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 78px,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 78px,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 78px,transparent 98%,#000) right/51% 100% no-repeat}
+.t-head{height:78px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;border-bottom:1.5px dashed var(--ink)}
+.t-head b{font-family:var(--sans);font-stretch:62%;font-weight:900;font-size:38px;line-height:1}
+.t-row{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:13px 24px;border-bottom:1px solid var(--line)}
+.t-row span{color:var(--mute);text-transform:uppercase;font-size:10.5px;letter-spacing:.07em;padding-top:2px}
+.t-row b{font-family:var(--sans);font-weight:600;font-size:15.5px;line-height:1.3}
+.t-row b u{text-decoration:none;background:linear-gradient(transparent 58%,rgba(26,43,255,.22) 58%)}
+.t-foot{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:16px 24px 20px}
+.bars{height:34px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 10px,var(--ink) 10px 13px,transparent 13px 15px)}
+.stampq{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;padding:5px 10px;border:2px solid var(--blue);color:var(--blue);transform:rotate(-6deg)}
+.js .stampq{opacity:0;transform:rotate(-6deg) scale(2);transition:transform .4s cubic-bezier(.2,1.6,.4,1) .5s,opacity .2s .5s}
+.js .ticket-wrap.in .stampq{opacity:1;transform:rotate(-6deg) scale(1)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(30px,6vw,110px);align-items:start}
+.portrait{position:relative;background:var(--blue);overflow:hidden;aspect-ratio:4/5;z-index:41}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.12);mix-blend-mode:luminosity;transform:scale(1.02);transition:filter .6s,transform 1.2s var(--ease)}
+.portrait:hover img{filter:none;mix-blend-mode:normal;transform:scale(1.06)}
+.portrait figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper);padding:8px 12px}
+.about h2{font-size:clamp(2.6rem,6.6vw,7.4rem);margin-bottom:30px}
+.about p{font-size:clamp(17px,1.5vw,21px);max-width:46ch;margin-bottom:18px}
+.track{margin-top:26px;border-top:1px solid var(--ink)}
+.track div{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.track dt{color:var(--mute)}
+.track dd{line-height:1.5}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px;border-top:1px solid var(--ink)}
+.facts div{padding:16px 16px 0 0}
+.facts b{display:block;font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.3vw,34px);line-height:.95;margin-bottom:8px}
+.facts span{font-size:14.5px;color:var(--body);display:block;max-width:24ch}
+
+/* faq */
+details{border-bottom:1px solid var(--ink);position:relative;z-index:41}
+details:first-of-type{border-top:1px solid var(--ink)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:70px 1fr 30px;gap:16px;align-items:center;padding:24px 0;font-stretch:78%;font-weight:700;font-size:clamp(20px,2.5vw,36px);letter-spacing:-.018em;line-height:1.08;transition:color .25s,padding .35s var(--ease)}
+summary::-webkit-details-marker{display:none}
+summary .n{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;color:var(--mute)}
+summary .pm{font-family:var(--mono);font-weight:400;font-size:28px;line-height:1;text-align:right;transition:transform .3s}
+details[open] summary .pm{transform:rotate(45deg);color:var(--blue)}
+details p{padding:0 46px 28px 86px;font-size:clamp(16px,1.35vw,19px);max-width:74ch;color:var(--body)}
+summary:hover{color:var(--blue);padding-left:10px}
+
+/* cta + footer */
+.cta{background:var(--blue);color:#fff;padding-bottom:clamp(50px,6vw,90px);overflow:hidden}
+.cta .sec-head{border-color:rgba(255,255,255,.55)}
+.cta h2{font-size:clamp(4.4rem,19vw,22rem);margin-bottom:clamp(26px,4vw,54px)}
+.cta-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.cta p{font-size:clamp(17px,1.6vw,22px);max-width:36ch}
+.cta .btn{background:#fff;color:var(--ink);border-color:#fff;padding:20px 26px;font-size:13px}
+.cta .btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cta .mail{display:inline-block;margin-top:14px;border-bottom:1px solid rgba(255,255,255,.6)}
+footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overflow:hidden;position:relative}
+.foot-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:rgba(242,242,240,.6)}
+.foot-row a:hover{color:#fff}
+.wordmark{font-stretch:62%;font-weight:900;font-size:39vw;line-height:.74;letter-spacing:-.02em;margin:3vw 0 -4.5vw -1.2vw;white-space:nowrap;user-select:none}
+.wordmark span{display:inline-block;transition:color .3s,font-stretch .6s var(--ease)}
+.wordmark span:hover{color:var(--blue-l);font-stretch:96%}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:160;opacity:0;transition:width .25s,height .25s,margin .25s,opacity .3s}
+.cur.big{width:64px;height:64px;margin:-32px 0 0 -32px}
+@media (hover:none),(pointer:coarse){.cur{display:none}}
+
+@media (max-width:860px){
+  body::after{background-size:50% 100%}
+  nav ul{display:none}
+  .hero-meta .tax{display:none}
+  .hero-foot{grid-template-columns:1fr}
+  .spec{order:2;max-width:none}
+  .badge,.badge-core{display:none}
+  .row{grid-template-columns:86px 1fr 108px}
+  .row>div:nth-child(3),.row>div:nth-child(4){display:none}
+  .row>div{padding:13px 12px}
+  .who{font-size:14.5px}
+  .prob,.filter-top,.filter-foot,.std,.hand,.about,.math,.tacc,.tacc-top{grid-template-columns:1fr}
+  .tacc>div:first-child{border-right:0;border-bottom:4px solid var(--ink)}
+  .per{flex-direction:column;gap:6px}
+  .count,.filter-foot .mono{text-align:left}
+  .dial{grid-template-columns:1fr auto}
+  .dial .mono{grid-column:1/-1}
+  .grid{grid-template-columns:repeat(5,1fr)}
+  .cell{font-size:7.5px;padding:6px;aspect-ratio:.92;letter-spacing:.04em}
+  .cell .top{flex-direction:column;gap:2px}
+  .cell .lbl{display:none}
+  .step{grid-template-columns:44px 1fr;gap:8px 14px}
+  .step p{grid-column:2}
+  .step .go{display:none}
+  .std-l{position:static}
+  .ticket{transform:rotate(-1.5deg)}
+  .t-row{grid-template-columns:92px 1fr;padding:12px 18px}
+  .facts{grid-template-columns:1fr}
+  summary{grid-template-columns:38px 1fr 26px}
+  details p{padding:0 0 24px 54px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .intro{display:none}
+  .js .rv,.js .row.e,.js .h2l .line>span{opacity:1;transform:none}
+  .js .stamp,.js .stampq{opacity:1}
+  .js .fill span{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<div class="intro" aria-hidden="true"><b><span>ARLO</span></b><em class="mono">Screening the list</em><i></i></div>
+
+<div class="ticker mono" aria-hidden="true"><div id="tick"></div></div>
+
+<nav>
+  <a class="logo" href="#top" aria-label="Arlo Intros, home">ARLO<sup>(INTROS)</sup></a>
+  <ul class="mono">
+    <li><a href="#filter">The filter</a></li>
+    <li><a href="#method">Method</a></li>
+    <li><a href="#standard">The standard</a></li>
+    <li><a href="#who">Who</a></li>
+    <li><a href="#faq">Questions</a></li>
+  </ul>
+  <a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book an intro <span class="arr">↗</span></a>
+  <div class="prog" id="prog"></div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-meta mono">
+    <span>Introductions for accounting firms</span>
+    <span class="tax" id="tax"></span>
+    <span id="clock"></span>
+  </div>
+  <h1 class="display" id="h1" aria-label="Not more clients. Better ones.">
+    <span class="line"><span>Not more</span></span>
+    <span class="line"><span>clients.</span></span>
+    <span class="line"><span class="blue">Better ones.</span></span>
+  </h1>
+  <svg class="badge" viewBox="0 0 100 100" aria-hidden="true">
+    <defs><path id="circ" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
+    <text><textPath href="#circ" textLength="246" lengthAdjust="spacing">ABOVE YOUR MINIMUM · INSIDE YOUR NICHE · ON YOUR CALENDAR ·</textPath></text>
+  </svg>
+  <div class="badge-core" aria-hidden="true">✓</div>
+  <div class="hero-foot">
+    <dl class="spec mono">
+      <div><dt>For</dt><dd>US accounting firms</dd></div>
+      <div><dt>Model</dt><dd>Pay per qualified call</dd></div>
+      <div><dt>Term</dt><dd>Month to month</dd></div>
+      <div><dt>Est.</dt><dd>2026</dd></div>
+    </dl>
+    <div>
+      <p>Arlo books introduction calls between your firm and business owners who fit: above your minimum, inside your niche, screened before they reach your calendar. You pay for the calls that happen.</p>
+      <div class="hero-cta">
+        <a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book an intro call <span class="arr">↗</span></a>
+        <a class="btn ghost" href="#standard">See the standard <span class="arr">↓</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" aria-label="Sample call sheet">
+  <div class="sheet-head mono"><span>Call sheet / week 00</span><span>Sample</span></div>
+  <div class="row h"><div>Slot</div><div>Who</div><div>Needs</div><div>Screen</div><div>Status</div></div>
+  <div class="row e"><div>Tue 10:30</div><div class="who">Owner, 22-person mechanical contractor</div><div>Monthly books + tax</div><div class="checks">✓✓✓✓✓</div><div><span class="stamp">Booked</span></div></div>
+  <div class="row e"><div>Wed 14:00</div><div class="who">Founder, 9-person software company</div><div>Outsourced accounting</div><div class="checks">✓✓✓✓✓</div><div><span class="stamp">Booked</span></div></div>
+  <div class="row e"><div>Thu 09:15</div><div class="who">Owner, 3-location dental group</div><div>Controller + CFO</div><div class="checks">✓✓✓✓✓</div><div><span class="stamp">Booked</span></div></div>
+  <div class="row e out"><div>—</div><div class="who">Individual, W-2 only</div><div>One return</div><div class="checks">✕</div><div><span class="stamp">Screened out</span></div></div>
+</div>
+<p class="sheet-note mono">Illustration of what lands on your calendar. Not client data.</p>
+
+<section id="problem">
+  <div class="sec-head mono"><span>01 / The problem</span><span>Inbox ≠ pipeline</span></div>
+  <div class="prob">
+    <p class="fill" data-fill>You don't have a lead problem. Your inbox is already full: price shoppers, tax-only walk-ins, people below your minimum. What it never hands you is <em>the owner you'd actually want.</em></p>
+    <div class="inbox" id="inbox" aria-label="An illustrated inbox">
+      <div class="inbox-head mono"><span>Inbox, illustrated</span><span>6 new</span></div>
+      <div class="msg"><b><span>"How much for a simple 1040?"</span></b><span class="tag mono">Price shopper</span></div>
+      <div class="msg"><b><span>"Can you beat $300?"</span></b><span class="tag mono">Price shopper</span></div>
+      <div class="msg"><b><span>"Need my return done by Friday."</span></b><span class="tag mono">Walk-in</span></div>
+      <div class="msg"><b><span>"Looking for the cheapest bookkeeper."</span></b><span class="tag mono">Below minimum</span></div>
+      <div class="msg"><b><span>"Quick question about my W-2."</span></b><span class="tag mono">Tax-only</span></div>
+      <div class="msg keep"><b><span>"We've outgrown our bookkeeper. Three entities, forty staff."</span></b><span class="tag mono">This one</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="filter">
+  <div class="sec-head mono"><span>02 / The filter</span><span>A filter, not a firehose</span></div>
+  <div class="filter-top">
+    <h2 class="display h2l"><span class="line"><span>Most get</span></span><span class="line"><span>crossed out.</span></span></h2>
+    <div class="count"><span class="mono">Inquiries → calls</span><b>40 <i>→</i> <span id="fits">0</span></b></div>
+  </div>
+  <div class="dial">
+    <label class="mono" for="min">↔ Drag your minimum</label>
+    <input type="range" id="min" min="500" max="5000" step="100" value="2000" aria-label="Your minimum monthly fee">
+    <output id="minv" for="min">$2,000<small>/ MO</small></output>
+  </div>
+  <div class="grid" id="grid" aria-label="Forty inquiries, screened"></div>
+  <div class="filter-foot">
+    <p class="rv">We do the crossing out so a partner doesn't have to. What's left is a short list of owners who know roughly what your work costs and still want the call.</p>
+    <p class="mono">Illustration of the screen.<br>Not a forecast of volume.</p>
+  </div>
+</section>
+
+<section id="method">
+  <div class="sec-head mono"><span>03 / Method</span><span>Four steps, no retainer</span></div>
+  <div class="step"><span class="mono">01</span><h3>You set the bar</h3><p>One 30-minute onboarding call. Your minimum fee, the work you want, your niches, your states, and the weeks we should leave you alone.</p><span class="go">↗</span></div>
+  <div class="step"><span class="mono">02</span><h3>You approve every word</h3><p>The emails, the list and the screening questions. Nothing goes out that you haven't read.</p><span class="go">↗</span></div>
+  <div class="step"><span class="mono">03</span><h3>We send from ours</h3><p>Outreach runs on Arlo's domains and inboxes, never your firm's. Your name and your deliverability stay untouched.</p><span class="go">↗</span></div>
+  <div class="step"><span class="mono">04</span><h3>Calls hit your calendar</h3><p>A screened owner, a booked time, and notes on what they need. You pay for the ones that happen.</p><span class="go">↗</span></div>
+</section>
+
+<section id="handle" style="padding-top:0">
+  <div class="sec-head mono"><span>04 / The T-account</span><span>Who does what</span></div>
+  <div class="tacc-top">
+    <h2 class="display h2l"><span class="line"><span>You close.</span></span><span class="line"><span class="blue">We do the rest.</span></span></h2>
+    <p class="rv">Done for you means done. Here is the whole job, split the way you'd split any account.</p>
+  </div>
+  <div class="tacc">
+    <div>
+      <h3><span>Arlo / we do</span><span>8 entries</span></h3>
+      <ol>
+        <li><span class="mono">01</span><div><b>Domains and inboxes</b><small>Bought, set up and warmed on our side.</small></div></li>
+        <li><span class="mono">02</span><div><b>The list</b><small>Business owners in your niche, your states and your size range.</small></div></li>
+        <li><span class="mono">03</span><div><b>The emails</b><small>Written in plain language, for your approval.</small></div></li>
+        <li><span class="mono">04</span><div><b>Sending and follow-ups</b><small>Paced so they land in the inbox, not in spam.</small></div></li>
+        <li><span class="mono">05</span><div><b>Every reply</b><small>Answered by us. You never manage an outreach inbox.</small></div></li>
+        <li><span class="mono">06</span><div><b>The screen</b><small>Your five checks, before anyone gets a slot.</small></div></li>
+        <li><span class="mono">07</span><div><b>The booking</b><small>Straight onto your calendar.</small></div></li>
+        <li><span class="mono">08</span><div><b>The intro note</b><small>Who they are, why now, and what they've heard.</small></div></li>
+      </ol>
+    </div>
+    <div class="you">
+      <h3><span>Your firm / you do</span><span>3 entries</span></h3>
+      <ol>
+        <li><span class="mono">01</span><div><b>One onboarding call</b><small>Thirty minutes.</small></div></li>
+        <li><span class="mono">02</span><div><b>Approve the copy and the list</b><small>Nothing sends before you do.</small></div></li>
+        <li><span class="mono">03</span><div><b>Take the calls</b><small>And close the ones you want.</small></div></li>
+      </ol>
+      <p class="thatsit display" aria-hidden="true">That's it.</p>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="band-in" id="band"></div></div>
+
+<section id="standard">
+  <div class="sec-head mono"><span>05 / The standard</span><span>What counts as a call</span></div>
+  <div class="std">
+    <div class="std-l">
+      <h2 class="display h2l"><span class="line"><span>Five</span></span><span class="line"><span>checks.</span></span><span class="line"><span class="blue">Or it's free.</span></span></h2>
+      <p class="rv">A call sourced cold starts with less trust than a referral. So it has to arrive screened.</p>
+    </div>
+    <div>
+      <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>The owner, on the call</h4><p>The person who decides who does the books. Not an assistant gathering quotes.</p></div></div>
+      <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>A business, not a single return</h4><p>An operating company with ongoing work, in the industries you already serve.</p></div></div>
+      <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>Above your minimum</h4><p>They've heard the rough monthly cost before they book. Value shoppers are fine. Price shoppers are not.</p></div></div>
+      <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>Work you want more of</h4><p>Monthly books, outsourced accounting, advisory, CFO. Whatever you told us you're building.</p></div></div>
+      <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>They show up</h4><p>A no-show is not a call. Neither is anyone who misses a check above.</p></div></div>
+      <div class="free"><b>Doesn't fit? You don't pay.</b><a class="btn ghost" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener" style="color:#F2F2F0;border-color:#F2F2F0">Set your bar <span class="arr">↗</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="handoff">
+  <div class="sec-head mono"><span>06 / The handoff</span><span>No cold starts</span></div>
+  <div class="hand">
+    <div>
+      <h2 class="display h2l"><span class="line"><span>Every call</span></span><span class="line"><span>comes with</span></span><span class="line"><span style="color:var(--blue-l)">a note.</span></span></h2>
+      <p class="rv">Before you dial in, you know who they are, what broke, what they want, and that they've already heard your range. The first five minutes of discovery are done.</p>
+    </div>
+    <div class="ticket-wrap" id="tw">
+      <div class="ticket" id="ticket">
+        <div class="t-head"><b>ARLO</b><span class="mono">Intro note / sample</span></div>
+        <div class="t-row"><span>Who</span><b>Owner, mechanical contractor</b></div>
+        <div class="t-row"><span>Size</span><b>22 staff · 2 entities · Texas</b></div>
+        <div class="t-row"><span>Why now</span><b>Bookkeeper left in March. Books are four months behind.</b></div>
+        <div class="t-row"><span>Wants</span><b>Monthly close and tax, with one firm</b></div>
+        <div class="t-row"><span>Heard your range</span><b>$1,800 to $2,400 a month. <u>Still wants the call.</u></b></div>
+        <div class="t-row"><span>Booked</span><b>Tue 10:30 · 20 min</b></div>
+        <div class="t-foot"><span class="mono">Checks 5/5</span><span class="bars"></span><span class="stampq">Qualified</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="math">
+  <div class="sec-head mono"><span>07 / The math</span><span>Why a call is worth paying for</span></div>
+  <div class="math">
+    <div>
+      <h2 class="display h2l"><span class="line"><span>Run your</span></span><span class="line"><span>own</span></span><span class="line"><span class="blue">numbers.</span></span></h2>
+      <div class="knob"><label class="mono" for="fee"><span>Monthly fee of a client who fits</span><output id="feev" for="fee">$2,000</output></label><input type="range" id="fee" min="500" max="10000" step="100" value="2000"></div>
+      <div class="knob"><label class="mono" for="yrs"><span>Years they stay</span><output id="yrsv" for="yrs">3</output></label><input type="range" id="yrs" min="1" max="10" step="1" value="3"></div>
+      <div class="knob"><label class="mono" for="cpc"><span>Calls it takes you to win one</span><output id="cpcv" for="cpc">4</output></label><input type="range" id="cpc" min="2" max="10" step="1" value="4"></div>
+    </div>
+    <div class="result rv">
+      <span class="mono">Fees from one client who fits</span>
+      <b id="ltv">$72,000</b>
+      <div class="per"><span class="mono">Future fees behind each qualified call</span><strong id="perc">$18,000</strong></div>
+      <p class="mono note">Your numbers, plain arithmetic. Not a promise of results.</p>
+    </div>
+  </div>
+</section>
+
+<section id="who" style="padding-top:0">
+  <div class="sec-head mono"><span>08 / Who's behind it</span><span>No logo wall</span></div>
+  <div class="about">
+    <figure class="portrait rv"><img src="assets/brian.jpg" alt="Brian Liu, founder of Arlo" loading="lazy"><figcaption class="mono">Fig. 01 / Brian Liu, founder</figcaption></figure>
+    <div>
+      <h2 class="display h2l"><span class="line"><span>I've been</span></span><span class="line"><span>your client.</span></span></h2>
+      <p class="rv">Arlo is new, so there's no wall of logos here and no borrowed case studies.</p>
+      <p class="rv">What there is: someone who does the client's half of your work. My background is finance, tax operations and investor administration for a family office and fund manager with dozens of entities. I build the tax package a firm like yours waits on, chase the W-9s, check the draft returns, route the signatures and send out the K-1s.</p>
+      <p class="rv">I've also sat on the buying side of a CPA firm search, scoping the work and the fees. So I know which messages an owner answers and which ones get archived.</p>
+      <p class="rv">Every campaign is run by me. If it doesn't put the right owners on your calendar, you'll have paid for very little and you can stop any month.</p>
+      <dl class="track mono rv">
+        <div><dt>Client side</dt><dd>Investment Associate, Colt Ventures. Finance, tax operations and investor administration</dd></div>
+        <div><dt>Advisory</dt><dd>Family office analyst, Canterbury Consulting</dd></div>
+        <div><dt>Started</dt><dd>Wealth management intern, Morgan Stanley</dd></div>
+        <div><dt>School</dt><dd>UC Irvine, Paul Merage School of Business</dd></div>
+        <div><dt>Verify</dt><dd><a href="https://www.linkedin.com/in/brianllliu" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor">LinkedIn ↗</a></dd></div>
+      </dl>
+      <div class="facts rv">
+        <div><b>Founder-run</b><span>You talk to the person doing the work.</span></div>
+        <div><b>Month to month</b><span>No long contract to get out of.</span></div>
+        <div><b>On top of referrals</b><span>Keep them. This sits alongside.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="sec-head mono"><span>09 / Questions</span><span>The ones partners ask</span></div>
+  <details><summary><span class="n">Q.01</span>We're at capacity.<span class="pm">+</span></summary><p>Most good firms are. This isn't more clients, it's better ones: owners above your minimum, so you can let go of the ones you'd rather not keep. We cap the number of calls to what you can take.</p></details>
+  <details><summary><span class="n">Q.02</span>All our clients come from referrals.<span class="pm">+</span></summary><p>Keep them. Referrals are the best source there is. This sits on top, for the months you'd like a few more good ones and don't want to wait for the phone.</p></details>
+  <details><summary><span class="n">Q.03</span>What do you need from us?<span class="pm">+</span></summary><p>A 30-minute onboarding call, your approval on the copy and the list, and a calendar link. After that we run the campaigns, answer every reply and book the calls. You take them.</p></details>
+  <details><summary><span class="n">Q.04</span>How soon do calls start?<span class="pm">+</span></summary><p>Plan on about two weeks from the onboarding call to the first emails. The list gets built, the copy gets written, and nothing sends until you've approved it. Calls follow replies, so timing varies and we don't promise a number.</p></details>
+  <details><summary><span class="n">Q.05</span>Won't cold email hurt our name?<span class="pm">+</span></summary><p>It goes out from Arlo's domains, never yours. You approve the copy and the list first. The tone is short, plain and specific, the way one professional writes to another.</p></details>
+  <details><summary><span class="n">Q.06</span>What happens in tax season?<span class="pm">+</span></summary><p>We work around your calendar. Tell us the weeks to stay quiet and we book calls for after the deadline, or limit them to business clients you'd onboard anyway.</p></details>
+  <details><summary><span class="n">Q.07</span>How do you charge?<span class="pm">+</span></summary><p>Per qualified call that takes place. It's a marketing fee for a booked conversation, never a share of client fees. In states that treat per-call fees differently for CPA firms, we work on a flat monthly fee instead.</p></details>
+  <details><summary><span class="n">Q.08</span>We've been burned by marketers.<span class="pm">+</span></summary><p>Fair. That's why there's no retainer for "leads" and no long contract. You see the emails before they go, you set the standard for a call, and you only pay when one meets it.</p></details>
+</section>
+
+<section class="cta" id="book">
+  <div class="sec-head mono"><span>10 / Next</span><span>30 minutes, no deck</span></div>
+  <h2 class="display h2l"><span class="line"><span>Let's talk.</span></span></h2>
+  <div class="cta-row">
+    <div>
+      <p>Tell me your minimum and the client you'd clone. I'll tell you honestly whether I can find more of them.</p>
+      <a class="mono mail" href="mailto:brian@arlointros.com">brian@arlointros.com</a>
+    </div>
+    <a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book an intro call <span class="arr">↗</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-row mono">
+    <span>© <span id="yr">2026</span> Arlo Intros · Orange County, California</span>
+    <span>Introductions for accounting firms</span>
+    <a href="mailto:brian@arlointros.com">brian@arlointros.com</a>
+    <a href="#top">Back to top ↑</a>
+  </div>
+  <div class="wordmark" aria-hidden="true"><span>A</span><span>R</span><span>L</span><span>O</span></div>
+</footer>
+
+<div class="cur" id="cur"></div>
+
+<script>
+// Booking link (Cal.com, event "Call With Arlo").
+const BOOKING_URL = "https://cal.com/arlointros/intro";
+document.querySelectorAll("[data-book]").forEach(a => { a.href = BOOKING_URL; if (BOOKING_URL.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; } });
+
+const $ = id => document.getElementById(id);
+const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+const once = (el, fn, th = .35) => { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(e.target); o.unobserve(e.target); } }), {threshold: th}); o.observe(el); };
+
+// ticker
+const items = ["Above your minimum","Inside your niche","Screened before the call","Pay per qualified call","No retainer","You approve every word","On top of your referrals","Month to month"];
+const run = items.map(t => `<span>${t}</span><span><i>✳</i></span>`).join("");
+$("tick").innerHTML = run + run;
+
+// scroll band
+const bandRun = `<span>Above your minimum</span><i>✳</i><span>Inside your niche</span><i>✳</i><span>On your calendar</span><i>✳</i><span>Screened first</span><i>✳</i>`;
+$("band").innerHTML = bandRun.repeat(4);
+
+// clock, year, tax-season countdown
+const tickClock = () => { $("clock").textContent = "Your time " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"}); };
+tickClock(); setInterval(tickClock, 1000);
+const now = new Date();
+$("yr").textContent = now.getFullYear();
+let apr = new Date(now.getFullYear(), 3, 15);
+if (now > apr) apr = new Date(now.getFullYear() + 1, 3, 15);
+const days = Math.ceil((apr - now) / 864e5);
+const busy = now.getMonth() < 3 || (now.getMonth() === 3 && now.getDate() <= 15);
+$("tax").innerHTML = (busy ? "Busy season · " : "") + `April 15 in <b>${days}</b> day${days === 1 ? "" : "s"}`;
+
+// reveals
+document.querySelectorAll(".rv").forEach(el => once(el, e => e.classList.add("in"), .2));
+document.querySelectorAll(".h2l").forEach(el => once(el, e => e.classList.add("in"), .4));
+once($("sheet"), el => el.querySelectorAll(".row.e").forEach((r, i) => setTimeout(() => r.classList.add("in"), 250 + i * 520)), .25);
+document.querySelectorAll(".chk").forEach(c => once(c, el => el.classList.add("in"), .7));
+once($("tw"), el => el.classList.add("in"), .5);
+
+// inbox strike-through
+once($("inbox"), el => { const m = [...el.querySelectorAll(".msg")]; m.forEach((x, i) => setTimeout(() => x.classList.add(x.classList.contains("keep") ? "on" : "x"), 350 + i * 420)); }, .45);
+
+// scroll-fill text
+const fills = [];
+document.querySelectorAll("[data-fill]").forEach(p => {
+  const wrap = n => { if (n.nodeType === 3) { const f = document.createDocumentFragment(); n.textContent.split(/(\s+)/).forEach(w => { if (!w.trim()) { f.append(w); return; } const s = document.createElement("span"); s.textContent = w; f.append(s); }); n.replaceWith(f); } else [...n.childNodes].forEach(wrap); };
+  [...p.childNodes].forEach(wrap);
+  fills.push([p, p.querySelectorAll("span")]);
+});
+
+// one scroll loop: progress bar, fill text
+const links = [...document.querySelectorAll("nav ul a")];
+const prog = $("prog");
+let queued = false;
+const onScroll = () => {
+  queued = false;
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  if (y < 300) links.forEach(a => a.classList.remove("act"));
+  fills.forEach(([p, words]) => { const r = p.getBoundingClientRect(), vh = innerHeight; const pr = Math.min(1, Math.max(0, (vh * .86 - r.top) / (r.height + vh * .34))); const n = Math.round(pr * words.length); words.forEach((w, i) => w.classList.toggle("on", i < n)); });
+};
+addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, {passive: true});
+addEventListener("resize", onScroll);
+onScroll();
+
+// active nav link
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("act", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-45% 0px -50% 0px"});
+document.querySelectorAll("section[id]").forEach(s => spy.observe(s));
+
+// filter grid with a draggable minimum
+const grid = $("grid"), minIn = $("min"), minOut = $("minv"), fitsEl = $("fits");
+const fixed = ["Not the owner","Tax-only","Wrong state","One return","Out of niche","Walk-in","Wants it free"];
+const budgets = {2:1400, 5:3000, 9:500, 12:2400, 16:900, 19:5500, 23:350, 26:2000, 29:1100, 33:4000, 36:700, 38:1700};
+const k = n => "$" + (n >= 1000 ? (n / 1000).toFixed(n % 1000 ? 1 : 0) + "K" : n);
+for (let i = 0; i < 40; i++) {
+  const c = document.createElement("div"); c.className = "cell"; const b = budgets[i];
+  c.innerHTML = `<span class="top"><span><i class="lbl">Inq </i>${String(i + 1).padStart(3, "0")}</span>${b ? `<em>${k(b)}/mo</em>` : ""}</span><small>${b ? "" : fixed[(i * 5 + 2) % fixed.length]}</small>`;
+  if (b) c.dataset.b = b; grid.append(c);
+}
+const cells = [...grid.children];
+const apply = () => {
+  const m = +minIn.value; let n = 0;
+  minOut.innerHTML = "$" + m.toLocaleString("en-US") + "<small>/ MO</small>";
+  cells.forEach(c => { if (!c.dataset.b) return; const ok = +c.dataset.b >= m; n += ok; c.classList.toggle("yes", ok); c.classList.toggle("no", !ok); c.querySelector("small").textContent = ok ? "Fits → booked" : "Below minimum"; });
+  fitsEl.textContent = n;
+};
+minIn.addEventListener("input", apply);
+once(grid, () => {
+  const order = cells.map((c, i) => i).filter(i => !cells[i].dataset.b).sort((a, b) => ((a * 13) % 37) - ((b * 13) % 37));
+  order.forEach((idx, j) => setTimeout(() => cells[idx].classList.add("no"), 250 + j * 55));
+  setTimeout(apply, 250 + order.length * 55 + 200);
+}, .25);
+
+// the math: three sliders, plain arithmetic
+const fee = $("fee"), yrs = $("yrs"), cpc = $("cpc"); let feeTouched = false;
+const money = n => "$" + Math.round(n).toLocaleString("en-US");
+const calc = () => { const f = +fee.value, y = +yrs.value, c = +cpc.value; $("feev").textContent = money(f); $("yrsv").textContent = y; $("cpcv").textContent = c; $("ltv").textContent = money(f * 12 * y); $("perc").textContent = money(f * 12 * y / c); };
+[fee, yrs, cpc].forEach(el => el.addEventListener("input", calc));
+fee.addEventListener("input", () => { feeTouched = true; });
+minIn.addEventListener("input", () => { if (!feeTouched) { fee.value = minIn.value; calc(); } });
+calc();
+
+if (fine) {
+  // headline letters widen near the cursor (variable font width axis)
+  const h1 = $("h1");
+  h1.querySelectorAll(".line>span").forEach(l => { const t = l.textContent; l.textContent = ""; [...t].forEach(ch => { if (ch === " ") { l.append(" "); return; } const s = document.createElement("span"); s.className = "ch"; s.textContent = ch; l.append(s); }); });
+  const chs = [...h1.querySelectorAll(".ch")]; let centers = null;
+  const measure = () => { centers = chs.map(c => { const r = c.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2 + scrollY]; }); };
+  addEventListener("resize", () => { centers = null; });
+  h1.addEventListener("mouseenter", () => { if (!centers) { chs.forEach(c => c.style.fontStretch = ""); measure(); } });
+  h1.addEventListener("mousemove", e => { if (!centers) return; const R = innerWidth * .2, mx = e.clientX, my = e.clientY + scrollY; chs.forEach((c, i) => { const f = Math.max(0, 1 - Math.hypot(centers[i][0] - mx, centers[i][1] - my) / R); c.style.fontStretch = (62 + 40 * f * f) + "%"; }); });
+  h1.addEventListener("mouseleave", () => chs.forEach(c => c.style.fontStretch = ""));
+
+  // magnetic buttons
+  document.querySelectorAll(".btn").forEach(b => {
+    b.addEventListener("mousemove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+    b.addEventListener("mouseleave", () => { b.style.transform = ""; });
+  });
+
+  // ticket tilt
+  const tw = $("tw"), ticket = $("ticket");
+  tw.addEventListener("mousemove", e => { const r = tw.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5; ticket.style.transform = `rotate(-1deg) rotateY(${px * 12}deg) rotateX(${-py * 10}deg)`; });
+  tw.addEventListener("mouseleave", () => { ticket.style.transform = ""; });
+
+  // cursor
+  const cur = $("cur"); let x = 0, y = 0, tx = 0, ty = 0;
+  addEventListener("mousemove", e => { tx = e.clientX; ty = e.clientY; cur.style.opacity = 1; });
+  (function loop() { x += (tx - x) * .22; y += (ty - y) * .22; cur.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(loop); })();
+  document.querySelectorAll("a,summary,.step,.portrait,input,.ticket").forEach(el => { el.addEventListener("mouseenter", () => cur.classList.add("big")); el.addEventListener("mouseleave", () => cur.classList.remove("big")); });
+}
+</script>
+</body>
+</html>
