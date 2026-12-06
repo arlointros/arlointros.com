@@ -315,6 +315,23 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
 .wordmark span{display:inline-block;transition:color .3s,font-stretch .6s var(--ease)}
 .wordmark span:hover{color:var(--blue-l);font-stretch:96%}
 
+/* merged sections */
+.filter-top{grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(24px,4vw,70px)}
+.filter-lead{font-size:clamp(16px,1.3vw,20px);line-height:1.4;max-width:44ch;align-self:end;padding-bottom:.35em;color:rgba(242,242,240,.84)}
+.filter-lead em{font-style:normal;color:var(--blue-l)}
+.steps4{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-bottom:clamp(16px,2.6vw,34px);position:relative;z-index:41}
+.steps4 li{padding:12px 18px 14px 0;border-right:1px solid var(--line);margin-right:18px}
+.steps4 li:last-child{border-right:0;margin-right:0}
+.steps4 .mono{color:var(--mute)}
+.steps4 b{display:block;font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(21px,2.1vw,31px);line-height:.95;margin:6px 0 6px}
+.steps4 small{display:block;font-size:14px;line-height:1.35;color:var(--body)}
+.std2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,90px);align-items:center}
+.std-a h2{font-size:clamp(2.6rem,6.4vw,7rem);margin-bottom:18px}
+.std-p{font-size:clamp(16px,1.3vw,19px);max-width:56ch;margin-bottom:18px}
+.std-b h3{font-size:clamp(1.9rem,3.4vw,3.6rem);margin-bottom:12px}
+.std-b>p{font-size:clamp(15px,1.15vw,17.5px);max-width:44ch;margin-bottom:24px;color:var(--body)}
+.std-b .ticket-wrap{filter:drop-shadow(0 22px 26px rgba(10,10,10,.22)) drop-shadow(0 0 1px rgba(10,10,10,.55))}
+
 /* cursor */
 .cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:160;opacity:0;transition:width .25s,height .25s,margin .25s,opacity .3s}
 .cur.big{width:64px;height:64px;margin:-32px 0 0 -32px}
@@ -348,6 +365,9 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   .ticket{transform:rotate(-1.5deg)}
   .t-row{grid-template-columns:92px 1fr;padding:12px 18px}
   .facts{grid-template-columns:1fr}
+  .steps4{grid-template-columns:1fr 1fr}.steps4 li{margin-right:12px;padding-right:12px}.steps4 li:nth-child(2n){border-right:0;margin-right:0}
+  .std2{grid-template-columns:1fr}
+  .filter-lead{padding-bottom:0}
   summary{grid-template-columns:38px 1fr 26px}
   details p{padding:0 0 24px 54px}
 }
@@ -357,6 +377,112 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   .js .rv,.js .row.e,.js .h2l .line>span{opacity:1;transform:none}
   .js .stamp,.js .stampq{opacity:1}
   .js .fill span{opacity:1}
+}
+
+/* ===== one screen per section (desktop only) ===== */
+@media (min-width:861px) and (min-height:600px){
+  :root{--navh:74px;--page:calc(100svh - var(--navh))}
+  html{scroll-padding-top:var(--navh)}
+  section{min-height:var(--page);padding-top:clamp(22px,4.2vh,48px)!important;padding-bottom:clamp(22px,4.2vh,48px)!important;display:flex;flex-direction:column;scroll-margin-top:var(--navh)}
+  section>.sec-head{margin-bottom:clamp(14px,2.8vh,32px);flex:none}
+  section>.sec-head+*{margin-top:auto}
+  section>:last-child{margin-bottom:auto}
+  /* hero: headline left, pitch + sample sheet right, spec strip along the bottom */
+  .hero{--aside:clamp(340px,29vw,450px);--gap:clamp(24px,3vw,52px);display:grid;grid-template-columns:minmax(0,1fr) var(--aside);grid-template-rows:auto minmax(0,1fr) auto;column-gap:var(--gap);min-height:calc(100svh - var(--navh) - 35px);padding-top:clamp(16px,2.6vh,30px);padding-bottom:clamp(14px,2.2vh,26px)}
+  .hero-meta{grid-column:1/-1;margin-bottom:clamp(8px,1.6vh,18px)}
+  .hero h1{grid-column:1;grid-row:2;align-self:center;font-size:min(16.2vw,21.5vh,calc((100vw - var(--pad)*2 - var(--aside) - var(--gap))/5.95))}
+  .hero-foot{display:contents}
+  .hero-foot>div:last-child{grid-column:2;grid-row:2;align-self:end;min-width:0}
+  .hero-foot p{font-size:clamp(15px,1.12vw,17px);max-width:none}
+  .hero-cta{margin-top:clamp(12px,2vh,20px);gap:8px}
+  .hero-cta .btn{padding:12px 14px}
+  .spec{grid-column:1/-1;grid-row:3;max-width:none;grid-template-columns:repeat(4,1fr);margin-top:clamp(12px,2.2vh,24px);border-top:1px solid var(--line)}
+  .spec div{border:0!important;grid-template-columns:auto 1fr;gap:10px;padding:10px 0 0}
+  .badge,.badge-core{right:calc(var(--pad) + var(--aside) + var(--gap) + 1vw);top:clamp(56px,9vh,110px);width:clamp(84px,13vh,150px)}
+  .badge-core{font-size:clamp(20px,3.6vh,42px)}
+  .hero .sheet{margin:clamp(12px,2.2vh,22px) 0 0}
+  .hero .sheet .row{grid-template-columns:78px 1fr 104px;font-size:11.5px}
+  .hero .sheet .row>div:nth-child(3),.hero .sheet .row>div:nth-child(4){display:none}
+  .hero .sheet .row>div{padding:clamp(7px,1.25vh,12px) 11px}
+  .hero .sheet .row.h>div{padding:6px 11px}
+  .hero .sheet-head{padding:8px 11px}
+  .hero .who{font-size:14px}
+  .hero .sheet-note{margin:7px 0 0;font-size:9.5px}
+  /* 01 problem */
+  .fill{font-size:min(4.5vw,8.4vh)}
+  .msg{padding:clamp(8px,1.5vh,13px) 14px}
+  /* 02 filter */
+  .filter-top{margin-bottom:clamp(10px,2vh,22px)}
+  .filter-top h2{font-size:min(9.2vw,10.5vh)}
+  .count b{font-size:min(8.6vw,10.5vh)}
+  .dial{padding:clamp(6px,1.1vh,14px) 0 clamp(8px,1.4vh,16px)}
+  .cell{aspect-ratio:auto;height:clamp(44px,7.3vh,84px);padding:7px 9px}
+  .filter-foot{margin-top:clamp(12px,2.2vh,26px)}
+  .filter-foot p{font-size:clamp(15px,1.15vw,18px);max-width:56ch}
+  /* 03 method */
+  .step{padding-top:clamp(12px,2.3vh,30px);padding-bottom:clamp(12px,2.3vh,30px)}
+  .step h3{font-size:min(5.2vw,6.6vh)}
+  .step p{font-size:clamp(14.5px,1.1vw,17px)}
+  /* 04 t-account */
+  .tacc-top{margin-bottom:clamp(12px,2.4vh,28px)}
+  .tacc-top h2{font-size:min(8vw,9vh)}
+  .tacc-top p{font-size:clamp(15px,1.15vw,18px)}
+  .tacc h3{padding:clamp(7px,1.2vh,12px) 16px}
+  .tacc li{padding:clamp(5px,1.05vh,11px) 16px;align-items:baseline}
+  .tacc li>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}
+  .tacc li b{font-size:clamp(16px,2.5vh,23px)}
+  .tacc li small{margin-top:0;font-size:clamp(12.5px,1.75vh,14.5px)}
+  .tacc li .mono{padding-top:0}
+  .thatsit{padding-top:clamp(8px,1.6vh,20px);font-size:min(6.4vw,10vh)}
+  .band{font-size:min(5.6vw,6.2vh)}
+  /* 05 standard */
+  .std{align-items:center}
+  .std-l{position:static;align-self:center}
+  .std-l h2{font-size:min(8vw,11vh);margin-bottom:clamp(12px,2.2vh,24px)}
+  .std-l p{font-size:clamp(15px,1.2vw,19px)}
+  .chk{grid-template-columns:40px 1fr;gap:16px;padding:clamp(8px,1.5vh,18px) 0}
+  .box{width:32px;height:32px}.box svg{width:18px}
+  .chk h4{font-size:clamp(17px,2.7vh,25px);margin-bottom:2px}
+  .chk p{font-size:clamp(13.5px,1.85vh,16px);max-width:none;line-height:1.38}
+  .free{margin-top:clamp(10px,1.8vh,22px);padding:clamp(10px,1.7vh,18px) 18px}
+  .free b{font-size:clamp(20px,3.2vh,34px)}
+  /* 06 handoff */
+  .hand h2{font-size:min(7.6vw,12.5vh);margin-bottom:clamp(12px,2.4vh,26px)}
+  .t-row{padding-top:clamp(7px,1.35vh,13px);padding-bottom:clamp(7px,1.35vh,13px)}
+  .t-foot{padding-top:clamp(9px,1.6vh,16px);padding-bottom:clamp(11px,2vh,20px)}
+  /* 07 math */
+  .math{align-items:center}
+  .math h2{font-size:min(7.6vw,10.2vh);margin-bottom:clamp(12px,2.6vh,30px)}
+  .knob{padding:clamp(7px,1.4vh,14px) 0 clamp(2px,.6vh,8px)}
+  .result>b{font-size:min(10.5vw,17vh);margin:8px 0 clamp(10px,2.2vh,22px)}
+  .result .note{margin-top:clamp(10px,2vh,22px)}
+  /* 08 who */
+  .about{grid-template-columns:auto minmax(0,1fr);gap:clamp(30px,4.4vw,76px);align-items:center}
+  .about-l{display:flex;flex-direction:column;width:clamp(250px,40vh,400px)}
+  .portrait{aspect-ratio:auto;height:clamp(250px,47vh,470px)}
+  .portrait img{object-position:50% 55%}
+  .about h2{font-size:min(6.6vw,8.6vh);margin-bottom:clamp(10px,2vh,24px)}
+  .about p{font-size:clamp(14.5px,1.95vh,17.5px);max-width:84ch;margin-bottom:clamp(6px,1.2vh,14px);line-height:1.42}
+  .about-l .track{margin-top:clamp(8px,1.5vh,16px);font-size:10.5px}
+  .about-l .track div{grid-template-columns:84px 1fr;gap:10px;padding:clamp(4px,.85vh,9px) 0}
+  .about-l .track dd{line-height:1.4}
+  .facts{margin-top:clamp(10px,2vh,26px)}
+  .facts div{padding-top:clamp(8px,1.4vh,16px)}
+  .facts b{font-size:clamp(19px,3vh,30px);margin-bottom:4px}
+  .facts span{font-size:13.5px}
+  .filter-lead{font-size:clamp(14.5px,2vh,18.5px)}
+  .steps4{margin-bottom:clamp(10px,2vh,24px)}
+  .steps4 li{padding-top:clamp(6px,1.2vh,12px);padding-bottom:clamp(7px,1.3vh,14px)}
+  .steps4 b{font-size:clamp(18px,3vh,28px);margin:clamp(2px,.6vh,6px) 0 clamp(2px,.6vh,6px)}
+  .steps4 small{font-size:clamp(12.5px,1.7vh,14px)}
+  #method .tacc-top h2{font-size:min(8vw,8vh)}
+  .std-a h2{font-size:min(6.4vw,8.4vh);margin-bottom:clamp(8px,1.4vh,16px)}
+  .std-p{font-size:clamp(14.5px,1.9vh,17px);margin-bottom:clamp(8px,1.4vh,16px)}
+  .std-b h3{font-size:min(3.4vw,4.7vh);margin-bottom:clamp(6px,1.2vh,12px)}
+  .std-b>p{font-size:clamp(14px,1.85vh,16.5px);margin-bottom:clamp(10px,2vh,22px)}
+  /* 09 faq + 10 cta */
+  summary{padding:clamp(9px,1.75vh,22px) 0;font-size:min(2.5vw,3.5vh)}
+  .cta h2{font-size:min(19vw,36vh);margin-bottom:clamp(14px,3vh,40px)}
 }
 </style>
 </head>
@@ -422,34 +548,19 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
 </div>
 <p class="sheet-note mono">Illustration of what lands on your calendar. Not client data.</p>
 
-<section id="problem">
-  <div class="sec-head mono"><span>01 / The problem</span><span>Inbox ≠ pipeline</span></div>
-  <div class="prob">
-    <p class="fill" data-fill>You don't have a lead problem. Your inbox is already full: price shoppers, tax-only walk-ins, people below your minimum. What it never hands you is <em>the owner you'd actually want.</em></p>
-    <div class="inbox" id="inbox" aria-label="An illustrated inbox">
-      <div class="inbox-head mono"><span>Inbox, illustrated</span><span>6 new</span></div>
-      <div class="msg"><b><span>"How much for a simple 1040?"</span></b><span class="tag mono">Price shopper</span></div>
-      <div class="msg"><b><span>"Can you beat $300?"</span></b><span class="tag mono">Price shopper</span></div>
-      <div class="msg"><b><span>"Need my return done by Friday."</span></b><span class="tag mono">Walk-in</span></div>
-      <div class="msg"><b><span>"Looking for the cheapest bookkeeper."</span></b><span class="tag mono">Below minimum</span></div>
-      <div class="msg"><b><span>"Quick question about my W-2."</span></b><span class="tag mono">Tax-only</span></div>
-      <div class="msg keep"><b><span>"We've outgrown our bookkeeper. Three entities, forty staff."</span></b><span class="tag mono">This one</span></div>
-    </div>
-  </div>
-</section>
-
 <section class="dark" id="filter">
-  <div class="sec-head mono"><span>02 / The filter</span><span>A filter, not a firehose</span></div>
+  <div class="sec-head mono"><span>01 / The filter</span><span>A filter, not a firehose</span></div>
   <div class="filter-top">
     <h2 class="display h2l"><span class="line"><span>Most get</span></span><span class="line"><span>crossed out.</span></span></h2>
-    <div class="count"><span class="mono">Inquiries → calls</span><b>40 <i>→</i> <span id="fits">0</span></b></div>
+    <p class="filter-lead rv">Your inbox is already full: price shoppers, tax-only walk-ins, people below your minimum. So we don't send you more inquiries. We email business owners for you, then <em>cross out everyone who doesn't fit.</em></p>
+    <div class="count"><span class="mono">Replies → calls</span><b>40 <i>→</i> <span id="fits">0</span></b></div>
   </div>
   <div class="dial">
     <label class="mono" for="min">↔ Drag your minimum</label>
     <input type="range" id="min" min="500" max="5000" step="100" value="2000" aria-label="Your minimum monthly fee">
     <output id="minv" for="min">$2,000<small>/ MO</small></output>
   </div>
-  <div class="grid" id="grid" aria-label="Forty inquiries, screened"></div>
+  <div class="grid" id="grid" aria-label="Forty replies, screened"></div>
   <div class="filter-foot">
     <p class="rv">We do the crossing out so a partner doesn't have to. What's left is a short list of owners who know roughly what your work costs and still want the call.</p>
     <p class="mono">Illustration of the screen.<br>Not a forecast of volume.</p>
@@ -457,19 +568,17 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
 </section>
 
 <section id="method">
-  <div class="sec-head mono"><span>03 / Method</span><span>Four steps, no retainer</span></div>
-  <div class="step"><span class="mono">01</span><h3>You set the bar</h3><p>One 30-minute onboarding call. Your minimum fee, the work you want, your niches, your states, and the weeks we should leave you alone.</p><span class="go">↗</span></div>
-  <div class="step"><span class="mono">02</span><h3>You approve every word</h3><p>The emails, the list and the screening questions. Nothing goes out that you haven't read.</p><span class="go">↗</span></div>
-  <div class="step"><span class="mono">03</span><h3>We send from ours</h3><p>Outreach runs on Arlo's domains and inboxes, never your firm's. Your name and your deliverability stay untouched.</p><span class="go">↗</span></div>
-  <div class="step"><span class="mono">04</span><h3>Calls hit your calendar</h3><p>A screened owner, a booked time, and notes on what they need. You pay for the ones that happen.</p><span class="go">↗</span></div>
-</section>
-
-<section id="handle" style="padding-top:0">
-  <div class="sec-head mono"><span>04 / The T-account</span><span>Who does what</span></div>
+  <div class="sec-head mono"><span>02 / How it works</span><span>Four steps, no retainer</span></div>
   <div class="tacc-top">
     <h2 class="display h2l"><span class="line"><span>You close.</span></span><span class="line"><span class="blue">We do the rest.</span></span></h2>
-    <p class="rv">Done for you means done. Here is the whole job, split the way you'd split any account.</p>
+    <p class="rv">Done for you means done. Here is the whole job, and who does each part.</p>
   </div>
+  <ol class="steps4">
+    <li><span class="mono">01</span><b>You set the bar</b><small>One 30-minute call: your minimum, your niches, your states.</small></li>
+    <li><span class="mono">02</span><b>You approve every word</b><small>The emails, the list and the screening questions.</small></li>
+    <li><span class="mono">03</span><b>We send the emails</b><small>From Arlo's domains and inboxes, never your firm's.</small></li>
+    <li><span class="mono">04</span><b>Calls hit your calendar</b><small>A screened owner, a booked time, a note. You pay for the ones that happen.</small></li>
+  </ol>
   <div class="tacc">
     <div>
       <h3><span>Arlo / we do</span><span>8 entries</span></h3>
@@ -499,13 +608,11 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
 <div class="band" aria-hidden="true"><div class="band-in" id="band"></div></div>
 
 <section id="standard">
-  <div class="sec-head mono"><span>05 / The standard</span><span>What counts as a call</span></div>
-  <div class="std">
-    <div class="std-l">
-      <h2 class="display h2l"><span class="line"><span>Five</span></span><span class="line"><span>checks.</span></span><span class="line"><span class="blue">Or it's free.</span></span></h2>
-      <p class="rv">A call sourced cold starts with less trust than a referral. So it has to arrive screened.</p>
-    </div>
-    <div>
+  <div class="sec-head mono"><span>03 / The standard</span><span>What counts as a call</span></div>
+  <div class="std2">
+    <div class="std-a">
+      <h2 class="display h2l"><span class="line"><span>Five checks.</span></span><span class="line"><span class="blue">Or it's free.</span></span></h2>
+      <p class="std-p rv">A call that starts with a cold email has less trust behind it than a referral. So every one is screened before it reaches you.</p>
       <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>The owner, on the call</h4><p>The person who decides who does the books. Not an assistant gathering quotes.</p></div></div>
       <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>A business, not a single return</h4><p>An operating company with ongoing work, in the industries you already serve.</p></div></div>
       <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>Above your minimum</h4><p>They've heard the rough monthly cost before they book. Value shoppers are fine. Price shoppers are not.</p></div></div>
@@ -513,17 +620,10 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
       <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>They show up</h4><p>A no-show is not a call. Neither is anyone who misses a check above.</p></div></div>
       <div class="free"><b>Doesn't fit? You don't pay.</b><a class="btn ghost" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener" style="color:#F2F2F0;border-color:#F2F2F0">Set your bar <span class="arr">↗</span></a></div>
     </div>
-  </div>
-</section>
-
-<section class="dark" id="handoff">
-  <div class="sec-head mono"><span>06 / The handoff</span><span>No cold starts</span></div>
-  <div class="hand">
-    <div>
-      <h2 class="display h2l"><span class="line"><span>Every call</span></span><span class="line"><span>comes with</span></span><span class="line"><span style="color:var(--blue-l)">a note.</span></span></h2>
-      <p class="rv">Before you dial in, you know who they are, what broke, what they want, and that they've already heard your range. The first five minutes of discovery are done.</p>
-    </div>
-    <div class="ticket-wrap" id="tw">
+    <div class="std-b">
+      <h3 class="display">Every call comes<br>with a note.</h3>
+      <p class="rv">Before you dial in, you know who they are, what broke, what they want, and that they've already heard your range.</p>
+      <div class="ticket-wrap" id="tw">
       <div class="ticket" id="ticket">
         <div class="t-head"><b>ARLO</b><span class="mono">Intro note / sample</span></div>
         <div class="t-row"><span>Who</span><b>Owner, mechanical contractor</b></div>
@@ -535,11 +635,12 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
         <div class="t-foot"><span class="mono">Checks 5/5</span><span class="bars"></span><span class="stampq">Qualified</span></div>
       </div>
     </div>
+    </div>
   </div>
 </section>
 
 <section id="math">
-  <div class="sec-head mono"><span>07 / The math</span><span>Why a call is worth paying for</span></div>
+  <div class="sec-head mono"><span>04 / The math</span><span>Why a call is worth paying for</span></div>
   <div class="math">
     <div>
       <h2 class="display h2l"><span class="line"><span>Run your</span></span><span class="line"><span>own</span></span><span class="line"><span class="blue">numbers.</span></span></h2>
@@ -548,24 +649,24 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
       <div class="knob"><label class="mono" for="cpc"><span>Calls it takes you to win one</span><output id="cpcv" for="cpc">4</output></label><input type="range" id="cpc" min="2" max="10" step="1" value="4"></div>
     </div>
     <div class="result rv">
-      <span class="mono">Fees from one client who fits</span>
+      <span class="mono">Total fees from one client who fits</span>
       <b id="ltv">$72,000</b>
-      <div class="per"><span class="mono">Future fees behind each qualified call</span><strong id="perc">$18,000</strong></div>
+      <div class="per"><span class="mono">What each qualified call is worth to you</span><strong id="perc">$18,000</strong></div>
       <p class="mono note">Your numbers, plain arithmetic. Not a promise of results.</p>
     </div>
   </div>
 </section>
 
 <section id="who" style="padding-top:0">
-  <div class="sec-head mono"><span>08 / Who's behind it</span><span>No logo wall</span></div>
+  <div class="sec-head mono"><span>05 / Who's behind it</span><span>No logo wall</span></div>
   <div class="about">
     <figure class="portrait rv"><img src="assets/brian.jpg" alt="Brian Liu, founder of Arlo" loading="lazy"><figcaption class="mono">Fig. 01 / Brian Liu, founder</figcaption></figure>
     <div>
       <h2 class="display h2l"><span class="line"><span>I've been</span></span><span class="line"><span>your client.</span></span></h2>
-      <p class="rv">Arlo is new, so there's no wall of logos here and no borrowed case studies.</p>
-      <p class="rv">What there is: someone who does the client's half of your work. My background is finance, tax operations and investor administration for a family office and fund manager with dozens of entities. I build the tax package a firm like yours waits on, chase the W-9s, check the draft returns, route the signatures and send out the K-1s.</p>
-      <p class="rv">I've also sat on the buying side of a CPA firm search, scoping the work and the fees. So I know which messages an owner answers and which ones get archived.</p>
-      <p class="rv">Every campaign is run by me. If it doesn't put the right owners on your calendar, you'll have paid for very little and you can stop any month.</p>
+      <p class="rv">I work on the client's side of your desk: finance, tax operations and investor administration for a family office and fund manager with dozens of entities. I build the tax package a firm like yours waits on, chase the W-9s, check the draft returns, route the signatures and send out the K-1s.</p>
+      <p class="rv">I've also been the buyer in a CPA firm search, scoping the work and the fees. So I know what makes an owner answer a firm's email, and what makes them archive it.</p>
+      <p class="rv">Arlo is new. There's no wall of logos here and no borrowed case studies. What you get is the person doing the work: every campaign is run by me.</p>
+      <p class="rv">If a call doesn't pass the five checks, it's free. And you can stop any month.</p>
       <dl class="track mono rv">
         <div><dt>Client side</dt><dd>Investment Associate, Colt Ventures. Finance, tax operations and investor administration</dd></div>
         <div><dt>Advisory</dt><dd>Family office analyst, Canterbury Consulting</dd></div>
@@ -583,7 +684,7 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
 </section>
 
 <section id="faq" style="padding-top:0">
-  <div class="sec-head mono"><span>09 / Questions</span><span>The ones partners ask</span></div>
+  <div class="sec-head mono"><span>06 / Questions</span><span>The ones partners ask</span></div>
   <details><summary><span class="n">Q.01</span>We're at capacity.<span class="pm">+</span></summary><p>Most good firms are. This isn't more clients, it's better ones: owners above your minimum, so you can let go of the ones you'd rather not keep. We cap the number of calls to what you can take.</p></details>
   <details><summary><span class="n">Q.02</span>All our clients come from referrals.<span class="pm">+</span></summary><p>Keep them. Referrals are the best source there is. This sits on top, for the months you'd like a few more good ones and don't want to wait for the phone.</p></details>
   <details><summary><span class="n">Q.03</span>What do you need from us?<span class="pm">+</span></summary><p>A 30-minute onboarding call, your approval on the copy and the list, and a calendar link. After that we run the campaigns, answer every reply and book the calls. You take them.</p></details>
@@ -595,7 +696,7 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
 </section>
 
 <section class="cta" id="book">
-  <div class="sec-head mono"><span>10 / Next</span><span>30 minutes, no deck</span></div>
+  <div class="sec-head mono"><span>07 / Next</span><span>30 minutes, no deck</span></div>
   <h2 class="display h2l"><span class="line"><span>Let's talk.</span></span></h2>
   <div class="cta-row">
     <div>
@@ -655,7 +756,7 @@ document.querySelectorAll(".chk").forEach(c => once(c, el => el.classList.add("i
 once($("tw"), el => el.classList.add("in"), .5);
 
 // inbox strike-through
-once($("inbox"), el => { const m = [...el.querySelectorAll(".msg")]; m.forEach((x, i) => setTimeout(() => x.classList.add(x.classList.contains("keep") ? "on" : "x"), 350 + i * 420)); }, .45);
+if ($("inbox")) once($("inbox"), el => { const m = [...el.querySelectorAll(".msg")]; m.forEach((x, i) => setTimeout(() => x.classList.add(x.classList.contains("keep") ? "on" : "x"), 350 + i * 420)); }, .45);
 
 // scroll-fill text
 const fills = [];
@@ -674,7 +775,7 @@ const onScroll = () => {
   const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
   prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
   if (y < 300) links.forEach(a => a.classList.remove("act"));
-  fills.forEach(([p, words]) => { const r = p.getBoundingClientRect(), vh = innerHeight; const pr = Math.min(1, Math.max(0, (vh * .86 - r.top) / (r.height + vh * .34))); const n = Math.round(pr * words.length); words.forEach((w, i) => w.classList.toggle("on", i < n)); });
+  fills.forEach(([p, words]) => { const r = p.getBoundingClientRect(), vh = innerHeight; const fitMode = matchMedia("(min-width:861px) and (min-height:600px)").matches; const pr = Math.min(1, Math.max(0, fitMode ? (vh * .92 - r.top) / (vh * .5) : (vh * .86 - r.top) / (r.height + vh * .34))); const n = Math.round(pr * words.length); words.forEach((w, i) => w.classList.toggle("on", i < n)); });
 };
 addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, {passive: true});
 addEventListener("resize", onScroll);
@@ -691,7 +792,7 @@ const budgets = {2:1400, 5:3000, 9:500, 12:2400, 16:900, 19:5500, 23:350, 26:200
 const k = n => "$" + (n >= 1000 ? (n / 1000).toFixed(n % 1000 ? 1 : 0) + "K" : n);
 for (let i = 0; i < 40; i++) {
   const c = document.createElement("div"); c.className = "cell"; const b = budgets[i];
-  c.innerHTML = `<span class="top"><span><i class="lbl">Inq </i>${String(i + 1).padStart(3, "0")}</span>${b ? `<em>${k(b)}/mo</em>` : ""}</span><small>${b ? "" : fixed[(i * 5 + 2) % fixed.length]}</small>`;
+  c.innerHTML = `<span class="top"><span><i class="lbl">Reply </i>${String(i + 1).padStart(3, "0")}</span>${b ? `<em>${k(b)}/mo</em>` : ""}</span><small>${b ? "" : fixed[(i * 5 + 2) % fixed.length]}</small>`;
   if (b) c.dataset.b = b; grid.append(c);
 }
 const cells = [...grid.children];
@@ -745,6 +846,30 @@ if (fine) {
   (function loop() { x += (tx - x) * .22; y += (ty - y) * .22; cur.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(loop); })();
   document.querySelectorAll("a,summary,.step,.portrait,input,.ticket").forEach(el => { el.addEventListener("mouseenter", () => cur.classList.add("big")); el.addEventListener("mouseleave", () => cur.classList.remove("big")); });
 }
+</script>
+
+<script>
+/* One screen per section on desktop: move the sample sheet into the hero and the track record under the portrait, then shrink any section that still overflows. */
+(function(){
+  var mq = matchMedia("(min-width:861px) and (min-height:600px)");
+  var hero = document.getElementById("top"), sheet = document.getElementById("sheet"), note = document.querySelector(".sheet-note"), aside = document.querySelector(".hero-foot>div:last-child");
+  var about = document.querySelector(".about"), fig = about && about.querySelector(".portrait"), track = about && about.querySelector(".track"), facts = about && about.querySelector(".facts");
+  var left = document.createElement("div"); left.className = "about-l";
+  function on(){ if (sheet && aside && sheet.parentNode !== aside) { aside.appendChild(sheet); if (note) aside.appendChild(note); } if (fig && fig.parentNode !== left) { about.insertBefore(left, fig); left.appendChild(fig); left.appendChild(track); } }
+  function off(){ if (sheet && sheet.parentNode === aside) { hero.parentNode.insertBefore(sheet, hero.nextSibling); if (note) sheet.parentNode.insertBefore(note, sheet.nextSibling); } if (fig && fig.parentNode === left) { about.insertBefore(fig, left); facts.parentNode.insertBefore(track, facts); left.parentNode.removeChild(left); } }
+  function fit(){
+    var els = [].slice.call(document.querySelectorAll("section")); els.push(hero);
+    els.forEach(function(s){ s.style.zoom = ""; s.style.minHeight = ""; });
+    if (!mq.matches) { off(); return; }
+    on();
+    var nav = document.querySelector("nav").offsetHeight, tick = document.querySelector(".ticker").offsetHeight;
+    document.documentElement.style.setProperty("--navh", nav + "px");
+    els.forEach(function(s){ var page = innerHeight - nav - (s === hero ? tick : 0), h = s.getBoundingClientRect().height; if (h > page + 1) { var z = Math.max(.72, page / h); for (var i = 0; i < 4; i++) { s.style.zoom = z; s.style.minHeight = (page / z) + "px"; var hh = s.getBoundingClientRect().height; if (hh <= page + 1 || z <= .72) break; z = Math.max(.72, z * page / hh); } } });
+  }
+  var t; function later(){ clearTimeout(t); t = setTimeout(fit, 140); }
+  fit(); addEventListener("resize", later); addEventListener("load", later);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+})();
 </script>
 </body>
 </html>
