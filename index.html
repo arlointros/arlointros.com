@@ -82,6 +82,8 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .hero-meta{display:flex;justify-content:space-between;gap:20px;margin-bottom:clamp(14px,2vw,26px)}
 .hero-meta .tax b{color:var(--blue);font-weight:700}
 .hero h1{font-size:clamp(4.1rem,16.2vw,19rem);cursor:default}
+.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:700;font-size:clamp(12.5px,1.05vw,15.5px);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:clamp(8px,1.2vw,16px)}
+.eyebrow::before{content:"";width:.72em;height:.72em;background:var(--blue)}
 .line{display:block;overflow:hidden;padding-top:.05em}
 .hero .line>span{display:block;animation:rise 1s var(--ease) var(--d) both}
 .hero .line:nth-child(2)>span{animation-delay:calc(var(--d) + .09s)}
@@ -390,7 +392,8 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   /* hero: headline left, pitch + sample sheet right, spec strip along the bottom */
   .hero{--aside:clamp(340px,29vw,450px);--gap:clamp(24px,3vw,52px);display:grid;grid-template-columns:minmax(0,1fr) var(--aside);grid-template-rows:auto minmax(0,1fr) auto;column-gap:var(--gap);min-height:calc(100svh - var(--navh) - 35px);padding-top:clamp(16px,2.6vh,30px);padding-bottom:clamp(14px,2.2vh,26px)}
   .hero-meta{grid-column:1/-1;margin-bottom:clamp(8px,1.6vh,18px)}
-  .hero h1{grid-column:1;grid-row:2;align-self:center;font-size:min(16.2vw,21.5vh,calc((100vw - var(--pad)*2 - var(--aside) - var(--gap))/5.95))}
+  .hero-l{grid-column:1;grid-row:2;align-self:center;min-width:0}
+  .hero h1{font-size:min(16.2vw,21.5vh,calc((100vw - var(--pad)*2 - var(--aside) - var(--gap))/5.95))}
   .hero-foot{display:contents}
   .hero-foot>div:last-child{grid-column:2;grid-row:2;align-self:end;min-width:0}
   .hero-foot p{font-size:clamp(15px,1.12vw,17px);max-width:none}
@@ -398,6 +401,7 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   .hero-cta .btn{padding:12px 14px}
   .spec{grid-column:1/-1;grid-row:3;max-width:none;grid-template-columns:repeat(4,1fr);margin-top:clamp(12px,2.2vh,24px);border-top:1px solid var(--line)}
   .spec div{border:0!important;grid-template-columns:auto 1fr;gap:10px;padding:10px 0 0}
+  .spec .wide{grid-column:1/-1;padding-top:6px}
   .badge,.badge-core{right:calc(var(--pad) + var(--aside) + var(--gap) + 1vw);top:clamp(56px,9vh,110px);width:clamp(84px,13vh,150px)}
   .badge-core{font-size:clamp(20px,3.6vh,42px)}
   .hero .sheet{margin:clamp(12px,2.2vh,22px) 0 0}
@@ -507,15 +511,18 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
 
 <header class="hero" id="top">
   <div class="hero-meta mono">
-    <span>Introductions for accounting firms</span>
+    <span>Introduction calls, booked for you</span>
     <span class="tax" id="tax"></span>
     <span id="clock"></span>
   </div>
-  <h1 class="display" id="h1" aria-label="Not more clients. Better ones.">
+  <div class="hero-l">
+    <p class="eyebrow">For accounting firms</p>
+    <h1 class="display" id="h1" aria-label="Not more clients. Better ones.">
     <span class="line"><span>Not more</span></span>
     <span class="line"><span>clients.</span></span>
     <span class="line"><span class="blue">Better ones.</span></span>
   </h1>
+  </div>
   <svg class="badge" viewBox="0 0 100 100" aria-hidden="true">
     <defs><path id="circ" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
     <text><textPath href="#circ" textLength="246" lengthAdjust="spacing">ABOVE YOUR MINIMUM · INSIDE YOUR NICHE · ON YOUR CALENDAR ·</textPath></text>
@@ -524,12 +531,13 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   <div class="hero-foot">
     <dl class="spec mono">
       <div><dt>For</dt><dd>US accounting firms</dd></div>
-      <div><dt>Model</dt><dd>Pay per qualified call</dd></div>
+      <div><dt>Model</dt><dd>Monthly tech fee + pay per qualified call</dd></div>
       <div><dt>Term</dt><dd>Month to month</dd></div>
       <div><dt>Est.</dt><dd>2026</dd></div>
+      <div class="wide"><dt>Calls with</dt><dd>Owners of contractors, dental and medical groups, software companies, e-commerce brands, real estate groups and other operating businesses. You pick the niches.</dd></div>
     </dl>
     <div>
-      <p>Arlo books introduction calls between your firm and business owners who fit: above your minimum, inside your niche, screened before they reach your calendar. You pay for the calls that happen.</p>
+      <p>Arlo books introduction calls between your firm and business owners who fit: above your minimum, inside your niche, screened before they reach your calendar. Beyond a flat monthly tech fee, you pay only for the calls that happen.</p>
       <div class="hero-cta">
         <a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book an intro call <span class="arr">↗</span></a>
         <a class="btn ghost" href="#standard">See the standard <span class="arr">↓</span></a>
@@ -568,7 +576,7 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
 </section>
 
 <section id="method">
-  <div class="sec-head mono"><span>02 / How it works</span><span>Four steps, no retainer</span></div>
+  <div class="sec-head mono"><span>02 / How it works</span><span>Four steps, month to month</span></div>
   <div class="tacc-top">
     <h2 class="display h2l"><span class="line"><span>You close.</span></span><span class="line"><span class="blue">We do the rest.</span></span></h2>
     <p class="rv">Done for you means done. Here is the whole job, and who does each part.</p>
@@ -618,7 +626,7 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
       <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>Above your minimum</h4><p>They've heard the rough monthly cost before they book. Value shoppers are fine. Price shoppers are not.</p></div></div>
       <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>Work you want more of</h4><p>Monthly books, outsourced accounting, advisory, CFO. Whatever you told us you're building.</p></div></div>
       <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>They show up</h4><p>A no-show is not a call. Neither is anyone who misses a check above.</p></div></div>
-      <div class="free"><b>Doesn't fit? You don't pay.</b><a class="btn ghost" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener" style="color:#F2F2F0;border-color:#F2F2F0">Set your bar <span class="arr">↗</span></a></div>
+      <div class="free"><b>Doesn't fit? That call is free.</b><a class="btn ghost" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener" style="color:#F2F2F0;border-color:#F2F2F0">Set your bar <span class="arr">↗</span></a></div>
     </div>
     <div class="std-b">
       <h3 class="display">Every call comes<br>with a note.</h3>
@@ -691,8 +699,8 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   <details><summary><span class="n">Q.04</span>How soon do calls start?<span class="pm">+</span></summary><p>Plan on about two weeks from the onboarding call to the first emails. The list gets built, the copy gets written, and nothing sends until you've approved it. Calls follow replies, so timing varies and we don't promise a number.</p></details>
   <details><summary><span class="n">Q.05</span>Won't cold email hurt our name?<span class="pm">+</span></summary><p>It goes out from Arlo's domains, never yours. You approve the copy and the list first. The tone is short, plain and specific, the way one professional writes to another.</p></details>
   <details><summary><span class="n">Q.06</span>What happens in tax season?<span class="pm">+</span></summary><p>We work around your calendar. Tell us the weeks to stay quiet and we book calls for after the deadline, or limit them to business clients you'd onboard anyway.</p></details>
-  <details><summary><span class="n">Q.07</span>How do you charge?<span class="pm">+</span></summary><p>Per qualified call that takes place. It's a marketing fee for a booked conversation, never a share of client fees. In states that treat per-call fees differently for CPA firms, we work on a flat monthly fee instead.</p></details>
-  <details><summary><span class="n">Q.08</span>We've been burned by marketers.<span class="pm">+</span></summary><p>Fair. That's why there's no retainer for "leads" and no long contract. You see the emails before they go, you set the standard for a call, and you only pay when one meets it.</p></details>
+  <details><summary><span class="n">Q.07</span>How do you charge?<span class="pm">+</span></summary><p>Two parts. A flat monthly tech fee, which covers the domains and inboxes we run for you. And a fee for each qualified call that takes place. The per-call rate depends on what a client is worth to your firm and who we're targeting, and we set it together on the intro call. It's a marketing fee for a booked conversation, never a share of client fees. In states that treat per-call fees differently for CPA firms, we work on a flat monthly fee instead.</p></details>
+  <details><summary><span class="n">Q.08</span>We've been burned by marketers.<span class="pm">+</span></summary><p>Fair. That's why there's no long contract and no paying for "leads". You see the emails before they go, you set the standard for a call, and you pay the per-call fee only when one meets it.</p></details>
 </section>
 
 <section class="cta" id="book">
@@ -729,7 +737,7 @@ const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
 const once = (el, fn, th = .35) => { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(e.target); o.unobserve(e.target); } }), {threshold: th}); o.observe(el); };
 
 // ticker
-const items = ["Above your minimum","Inside your niche","Screened before the call","Pay per qualified call","No retainer","You approve every word","On top of your referrals","Month to month"];
+const items = ["Above your minimum","Inside your niche","Screened before the call","Pay per qualified call","No long contract","You approve every word","On top of your referrals","Month to month"];
 const run = items.map(t => `<span>${t}</span><span><i>✳</i></span>`).join("");
 $("tick").innerHTML = run + run;
 
