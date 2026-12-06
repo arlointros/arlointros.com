@@ -390,7 +390,7 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   section>.sec-head+*{margin-top:auto}
   section>:last-child{margin-bottom:auto}
   /* hero: headline left, pitch + sample sheet right, spec strip along the bottom */
-  .hero{--aside:clamp(340px,29vw,450px);--gap:clamp(24px,3vw,52px);display:grid;grid-template-columns:minmax(0,1fr) var(--aside);grid-template-rows:auto minmax(0,1fr) auto;column-gap:var(--gap);min-height:calc(100svh - var(--navh) - 35px);padding-top:clamp(16px,2.6vh,30px);padding-bottom:clamp(14px,2.2vh,26px)}
+  .hero{--aside:clamp(340px,29vw,450px);--gap:clamp(24px,3vw,52px);display:grid;grid-template-columns:minmax(0,1fr) var(--aside);grid-template-rows:auto minmax(0,1fr) auto;column-gap:var(--gap);min-height:calc(100svh - var(--navh) - 35px);padding-top:clamp(16px,2.6vh,30px);padding-bottom:clamp(20px,3.6vh,40px)}
   .hero-meta{grid-column:1/-1;margin-bottom:clamp(8px,1.6vh,18px)}
   .hero-l{grid-column:1;grid-row:2;align-self:center;min-width:0}
   .hero h1{font-size:min(16.2vw,21.5vh,calc((100vw - var(--pad)*2 - var(--aside) - var(--gap))/5.95))}
@@ -399,9 +399,8 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   .hero-foot p{font-size:clamp(15px,1.12vw,17px);max-width:none}
   .hero-cta{margin-top:clamp(12px,2vh,20px);gap:8px}
   .hero-cta .btn{padding:12px 14px}
-  .spec{grid-column:1/-1;grid-row:3;max-width:none;grid-template-columns:repeat(4,1fr);margin-top:clamp(12px,2.2vh,24px);border-top:1px solid var(--line)}
-  .spec div{border:0!important;grid-template-columns:auto 1fr;gap:10px;padding:10px 0 0}
-  .spec .wide{grid-column:1/-1;padding-top:6px}
+  .spec{grid-column:1/-1;grid-row:3;max-width:none;grid-template-columns:repeat(3,1fr);margin-top:clamp(16px,3vh,34px);border-top:1px solid var(--line)}
+  .spec div{border:0!important;grid-template-columns:auto 1fr;gap:10px;padding:14px 0 0}
   .badge,.badge-core{right:calc(var(--pad) + var(--aside) + var(--gap) + 1vw);top:clamp(56px,9vh,110px);width:clamp(84px,13vh,150px)}
   .badge-core{font-size:clamp(20px,3.6vh,42px)}
   .hero .sheet{margin:clamp(12px,2.2vh,22px) 0 0}
@@ -432,7 +431,7 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   .tacc-top h2{font-size:min(8vw,9vh)}
   .tacc-top p{font-size:clamp(15px,1.15vw,18px)}
   .tacc h3{padding:clamp(7px,1.2vh,12px) 16px}
-  .tacc li{padding:clamp(5px,1.05vh,11px) 16px;align-items:baseline}
+  .tacc li{padding:clamp(7px,1.55vh,15px) 16px;align-items:baseline}
   .tacc li>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}
   .tacc li b{font-size:clamp(16px,2.5vh,23px)}
   .tacc li small{margin-top:0;font-size:clamp(12.5px,1.75vh,14.5px)}
@@ -466,7 +465,7 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   .portrait{aspect-ratio:auto;height:clamp(250px,47vh,470px)}
   .portrait img{object-position:50% 55%}
   .about h2{font-size:min(6.6vw,8.6vh);margin-bottom:clamp(10px,2vh,24px)}
-  .about p{font-size:clamp(14.5px,1.95vh,17.5px);max-width:84ch;margin-bottom:clamp(6px,1.2vh,14px);line-height:1.42}
+  .about p{font-size:clamp(15px,2.15vh,18.5px);max-width:72ch;margin-bottom:clamp(8px,1.6vh,16px);line-height:1.45}
   .about-l .track{margin-top:clamp(8px,1.5vh,16px);font-size:10.5px}
   .about-l .track div{grid-template-columns:84px 1fr;gap:10px;padding:clamp(4px,.85vh,9px) 0}
   .about-l .track dd{line-height:1.4}
@@ -479,7 +478,8 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   .steps4 li{padding-top:clamp(6px,1.2vh,12px);padding-bottom:clamp(7px,1.3vh,14px)}
   .steps4 b{font-size:clamp(18px,3vh,28px);margin:clamp(2px,.6vh,6px) 0 clamp(2px,.6vh,6px)}
   .steps4 small{font-size:clamp(12.5px,1.7vh,14px)}
-  #method .tacc-top h2{font-size:min(8vw,8vh)}
+  #method .tacc-top h2{font-size:min(8vw,10vh)}
+  #method .tacc-top{margin-bottom:clamp(16px,3.4vh,40px)}
   .std-a h2{font-size:min(6.4vw,8.4vh);margin-bottom:clamp(8px,1.4vh,16px)}
   .std-p{font-size:clamp(14.5px,1.9vh,17px);margin-bottom:clamp(8px,1.4vh,16px)}
   .std-b h3{font-size:min(3.4vw,4.7vh);margin-bottom:clamp(6px,1.2vh,12px)}
@@ -530,11 +530,9 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   <div class="badge-core" aria-hidden="true">✓</div>
   <div class="hero-foot">
     <dl class="spec mono">
-      <div><dt>For</dt><dd>US accounting firms</dd></div>
-      <div><dt>Model</dt><dd>Monthly tech fee + pay per qualified call</dd></div>
+      <div><dt>Model</dt><dd>Tech fee + per qualified call</dd></div>
       <div><dt>Term</dt><dd>Month to month</dd></div>
       <div><dt>Est.</dt><dd>2026</dd></div>
-      <div class="wide"><dt>Calls with</dt><dd>Owners of contractors, dental and medical groups, software companies, e-commerce brands, real estate groups and other operating businesses. You pick the niches.</dd></div>
     </dl>
     <div>
       <p>Arlo books introduction calls between your firm and business owners who fit: above your minimum, inside your niche, screened before they reach your calendar. Beyond a flat monthly tech fee, you pay only for the calls that happen.</p>
@@ -576,23 +574,17 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
 </section>
 
 <section id="method">
-  <div class="sec-head mono"><span>02 / How it works</span><span>Four steps, month to month</span></div>
+  <div class="sec-head mono"><span>02 / How it works</span><span>Who does what</span></div>
   <div class="tacc-top">
     <h2 class="display h2l"><span class="line"><span>You close.</span></span><span class="line"><span class="blue">We do the rest.</span></span></h2>
     <p class="rv">Done for you means done. Here is the whole job, and who does each part.</p>
   </div>
-  <ol class="steps4">
-    <li><span class="mono">01</span><b>You set the bar</b><small>One 30-minute call: your minimum, your niches, your states.</small></li>
-    <li><span class="mono">02</span><b>You approve every word</b><small>The emails, the list and the screening questions.</small></li>
-    <li><span class="mono">03</span><b>We send the emails</b><small>From Arlo's domains and inboxes, never your firm's.</small></li>
-    <li><span class="mono">04</span><b>Calls hit your calendar</b><small>A screened owner, a booked time, a note. You pay for the ones that happen.</small></li>
-  </ol>
   <div class="tacc">
     <div>
       <h3><span>Arlo / we do</span><span>8 entries</span></h3>
       <ol>
-        <li><span class="mono">01</span><div><b>Domains and inboxes</b><small>Bought, set up and warmed on our side.</small></div></li>
-        <li><span class="mono">02</span><div><b>The list</b><small>Business owners in your niche, your states and your size range.</small></div></li>
+        <li><span class="mono">01</span><div><b>Domains and inboxes</b><small>Ours, never your firm's. Bought, set up and warmed.</small></div></li>
+        <li><span class="mono">02</span><div><b>The list</b><small>Owners of contractors, dental groups, software companies and the like. Your niches, your states.</small></div></li>
         <li><span class="mono">03</span><div><b>The emails</b><small>Written in plain language, for your approval.</small></div></li>
         <li><span class="mono">04</span><div><b>Sending and follow-ups</b><small>Paced so they land in the inbox, not in spam.</small></div></li>
         <li><span class="mono">05</span><div><b>Every reply</b><small>Answered by us. You never manage an outreach inbox.</small></div></li>
@@ -604,7 +596,7 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
     <div class="you">
       <h3><span>Your firm / you do</span><span>3 entries</span></h3>
       <ol>
-        <li><span class="mono">01</span><div><b>One onboarding call</b><small>Thirty minutes.</small></div></li>
+        <li><span class="mono">01</span><div><b>One onboarding call</b><small>Thirty minutes: your minimum, your niches, your states.</small></div></li>
         <li><span class="mono">02</span><div><b>Approve the copy and the list</b><small>Nothing sends before you do.</small></div></li>
         <li><span class="mono">03</span><div><b>Take the calls</b><small>And close the ones you want.</small></div></li>
       </ol>
@@ -682,11 +674,6 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
         <div><dt>School</dt><dd>UC Irvine, Paul Merage School of Business</dd></div>
         <div><dt>Verify</dt><dd><a href="https://www.linkedin.com/in/brianllliu" target="_blank" rel="noopener" style="border-bottom:1px solid currentColor">LinkedIn ↗</a></dd></div>
       </dl>
-      <div class="facts rv">
-        <div><b>Founder-run</b><span>You talk to the person doing the work.</span></div>
-        <div><b>Month to month</b><span>No long contract to get out of.</span></div>
-        <div><b>On top of referrals</b><span>Keep them. This sits alongside.</span></div>
-      </div>
     </div>
   </div>
 </section>
@@ -861,10 +848,10 @@ if (fine) {
 (function(){
   var mq = matchMedia("(min-width:861px) and (min-height:600px)");
   var hero = document.getElementById("top"), sheet = document.getElementById("sheet"), note = document.querySelector(".sheet-note"), aside = document.querySelector(".hero-foot>div:last-child");
-  var about = document.querySelector(".about"), fig = about && about.querySelector(".portrait"), track = about && about.querySelector(".track"), facts = about && about.querySelector(".facts");
+  var about = document.querySelector(".about"), fig = about && about.querySelector(".portrait"), track = about && about.querySelector(".track"), trackHome = track && track.parentNode, trackNext = track && track.nextSibling;
   var left = document.createElement("div"); left.className = "about-l";
   function on(){ if (sheet && aside && sheet.parentNode !== aside) { aside.appendChild(sheet); if (note) aside.appendChild(note); } if (fig && fig.parentNode !== left) { about.insertBefore(left, fig); left.appendChild(fig); left.appendChild(track); } }
-  function off(){ if (sheet && sheet.parentNode === aside) { hero.parentNode.insertBefore(sheet, hero.nextSibling); if (note) sheet.parentNode.insertBefore(note, sheet.nextSibling); } if (fig && fig.parentNode === left) { about.insertBefore(fig, left); facts.parentNode.insertBefore(track, facts); left.parentNode.removeChild(left); } }
+  function off(){ if (sheet && sheet.parentNode === aside) { hero.parentNode.insertBefore(sheet, hero.nextSibling); if (note) sheet.parentNode.insertBefore(note, sheet.nextSibling); } if (fig && fig.parentNode === left) { about.insertBefore(fig, left); trackHome.insertBefore(track, trackNext); left.parentNode.removeChild(left); } }
   function fit(){
     var els = [].slice.call(document.querySelectorAll("section")); els.push(hero);
     els.forEach(function(s){ s.style.zoom = ""; s.style.minHeight = ""; });
