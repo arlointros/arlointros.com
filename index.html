@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arlo Intros — Not more clients. Better ones.</title>
-<meta name="description" content="Arlo books introduction calls between accounting firms and business owners who fit: above your minimum, inside your niche, screened before they reach your calendar.">
+<meta name="description" content="Arlo books introduction calls for CPA, accounting and bookkeeping firms with business owners who fit: above your minimum, inside your niche, screened before they reach your calendar.">
 <meta property="og:title" content="Arlo Intros — Not more clients. Better ones.">
-<meta property="og:description" content="Introduction calls for accounting firms, with business owners who fit. Above your minimum, inside your niche, screened first.">
+<meta property="og:description" content="Introduction calls for CPA, accounting and bookkeeping firms, with business owners who fit. Above your minimum, inside your niche, screened first.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arlointros.com/">
 <meta property="og:site_name" content="Arlo Intros">
@@ -91,7 +91,8 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .hero-meta .tax b{color:var(--blue);font-weight:700}
 .hero h1{font-size:clamp(4.1rem,16.2vw,19rem);cursor:default}
 .eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:700;font-size:clamp(12.5px,1.05vw,15.5px);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:clamp(8px,1.2vw,16px)}
-.eyebrow::before{content:"";width:.72em;height:.72em;background:var(--blue)}
+.eyebrow::before{content:"";width:.72em;height:.72em;background:var(--blue);flex:none}
+.eyebrow span{text-wrap:balance}
 .line{display:block;overflow:hidden;padding-top:.05em}
 .hero .line>span{display:block;animation:rise 1s var(--ease) var(--d) both}
 .hero .line:nth-child(2)>span{animation-delay:calc(var(--d) + .09s)}
@@ -385,6 +386,7 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   /* shorter phone page: tighter spacing, hero sample sheet hidden (the intro note shows the same example) */
   section{padding-top:52px;padding-bottom:52px}
   #sheet,.sheet-note{display:none}
+  .eyebrow{font-size:11.5px;letter-spacing:.05em;gap:8px}
   .cell{aspect-ratio:1.12}
   .tacc li{padding:11px 16px}
   .chk{padding:17px 0}
@@ -534,7 +536,7 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
     <span id="clock"></span>
   </div>
   <div class="hero-l">
-    <p class="eyebrow">For accounting firms</p>
+    <p class="eyebrow"><span>For CPA, accounting and bookkeeping firms</span></p>
     <h1 class="display" id="h1" aria-label="Not more clients. Better ones.">
     <span class="line"><span>Not more</span></span>
     <span class="line"><span>clients.</span></span>
@@ -571,6 +573,8 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   <div class="row e out"><div>—</div><div class="who">Individual, W-2 only</div><div>One return</div><div class="checks">✕</div><div><span class="stamp">Screened out</span></div></div>
 </div>
 <p class="sheet-note mono">Illustration of what lands on your calendar. Not client data.</p>
+
+<div class="band" aria-hidden="true"><div class="band-in" id="band"></div></div>
 
 <section class="dark" id="filter">
   <div class="sec-head mono"><span>01 / The filter</span><span>A filter, not a firehose</span></div>
@@ -622,8 +626,6 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
     </div>
   </div>
 </section>
-
-<div class="band" aria-hidden="true"><div class="band-in" id="band"></div></div>
 
 <section id="standard">
   <div class="sec-head mono"><span>03 / The standard</span><span>What counts as a call</span></div>
@@ -698,14 +700,15 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
 
 <section id="faq" style="padding-top:0">
   <div class="sec-head mono"><span>06 / Questions</span><span>The ones partners ask</span></div>
-  <details><summary><span class="n">Q.01</span>We're at capacity.<span class="pm">+</span></summary><p>Most good firms are. This isn't more clients, it's better ones: owners above your minimum, so you can let go of the ones you'd rather not keep. We cap the number of calls to what you can take.</p></details>
-  <details><summary><span class="n">Q.02</span>All our clients come from referrals.<span class="pm">+</span></summary><p>Keep them. Referrals are the best source there is. This sits on top, for the months you'd like a few more good ones and don't want to wait for the phone.</p></details>
-  <details><summary><span class="n">Q.03</span>What do you need from us?<span class="pm">+</span></summary><p>A 30-minute onboarding call, your approval on the copy and the list, and a calendar link. After that we run the campaigns, answer every reply and book the calls. You take them.</p></details>
-  <details><summary><span class="n">Q.04</span>How soon do calls start?<span class="pm">+</span></summary><p>Plan on about two weeks from the onboarding call to the first emails. The list gets built, the copy gets written, and nothing sends until you've approved it. Calls follow replies, so timing varies and we don't promise a number.</p></details>
-  <details><summary><span class="n">Q.05</span>Won't cold email hurt our name?<span class="pm">+</span></summary><p>It goes out from Arlo's domains, never yours. You approve the copy and the list first. The tone is short, plain and specific, the way one professional writes to another.</p></details>
-  <details><summary><span class="n">Q.06</span>What happens in tax season?<span class="pm">+</span></summary><p>We work around your calendar. Tell us the weeks to stay quiet and we book calls for after the deadline, or limit them to business clients you'd onboard anyway.</p></details>
-  <details><summary><span class="n">Q.07</span>How do you charge?<span class="pm">+</span></summary><p>$250 for each qualified call that takes place. No retainer and no monthly fee. If a call misses one of your five checks, or the owner doesn't show, you don't pay for it. It's a marketing fee for a booked conversation, never a share of client fees. In states that treat per-call fees differently for CPA firms, we work on a flat monthly fee instead.</p></details>
-  <details><summary><span class="n">Q.08</span>We've been burned by marketers.<span class="pm">+</span></summary><p>Fair. That's why there's no retainer, no long contract and no paying for "leads". You see the emails before they go, you set the standard for a call, and you pay only when a call meets it.</p></details>
+  <details><summary><span class="n">Q.01</span>Is this for a firm like ours?<span class="pm">+</span></summary><p>It's built for CPA firms, bookkeeping firms, outsourced accounting firms and fractional CFO firms, roughly 3 to 50 people, that want more business owners as clients on a monthly fee. It isn't for practices that mainly want individual tax returns.</p></details>
+  <details><summary><span class="n">Q.02</span>We're at capacity.<span class="pm">+</span></summary><p>Most good firms are. This isn't more clients, it's better ones: owners above your minimum, so you can let go of the ones you'd rather not keep. We cap the number of calls to what you can take.</p></details>
+  <details><summary><span class="n">Q.03</span>All our clients come from referrals.<span class="pm">+</span></summary><p>Keep them. Referrals are the best source there is. This sits on top, for the months you'd like a few more good ones and don't want to wait for the phone.</p></details>
+  <details><summary><span class="n">Q.04</span>What do you need from us?<span class="pm">+</span></summary><p>A 30-minute onboarding call, your approval on the copy and the list, and a calendar link. After that we run the campaigns, answer every reply and book the calls. You take them.</p></details>
+  <details><summary><span class="n">Q.05</span>How soon do calls start?<span class="pm">+</span></summary><p>Plan on about two weeks from the onboarding call to the first emails. The list gets built, the copy gets written, and nothing sends until you've approved it. Calls follow replies, so timing varies and we don't promise a number.</p></details>
+  <details><summary><span class="n">Q.06</span>Won't cold email hurt our name?<span class="pm">+</span></summary><p>It goes out from Arlo's domains, never yours. You approve the copy and the list first. The tone is short, plain and specific, the way one professional writes to another.</p></details>
+  <details><summary><span class="n">Q.07</span>What happens in tax season?<span class="pm">+</span></summary><p>We work around your calendar. Tell us the weeks to stay quiet and we book calls for after the deadline, or limit them to business clients you'd onboard anyway.</p></details>
+  <details><summary><span class="n">Q.08</span>How do you charge?<span class="pm">+</span></summary><p>$250 for each qualified call that takes place. No retainer and no monthly fee. If a call misses one of your five checks, or the owner doesn't show, you don't pay for it. It's a marketing fee for a booked conversation, never a share of client fees. In states that treat per-call fees differently for CPA firms, we work on a flat monthly fee instead.</p></details>
+  <details><summary><span class="n">Q.09</span>We've been burned by marketers.<span class="pm">+</span></summary><p>Fair. That's why there's no retainer, no long contract and no paying for "leads". You see the emails before they go, you set the standard for a call, and you pay only when a call meets it.</p></details>
 </section>
 
 <section class="cta" id="book">
@@ -747,7 +750,7 @@ const run = items.map(t => `<span>${t}</span><span><i>✳</i></span>`).join("");
 $("tick").innerHTML = run + run;
 
 // scroll band
-const bandRun = `<span>Above your minimum</span><i>✳</i><span>Inside your niche</span><i>✳</i><span>On your calendar</span><i>✳</i><span>Screened first</span><i>✳</i>`;
+const bandRun = `<span>Built for CPA firms</span><i>✳</i><span>Bookkeeping firms</span><i>✳</i><span>Outsourced accounting firms</span><i>✳</i><span>Fractional CFO firms</span><i>✳</i>`;
 $("band").innerHTML = bandRun.repeat(4);
 
 // clock, year, tax-season countdown
