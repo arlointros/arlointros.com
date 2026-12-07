@@ -245,6 +245,8 @@ input[type=range]:focus{outline:none}
 .result>b{display:block;font-stretch:62%;font-weight:800;font-size:clamp(4rem,10.5vw,11.5rem);line-height:.86;font-variant-numeric:tabular-nums;margin:12px 0 22px;color:#fff}
 .per{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid var(--line-inv);padding-top:16px}
 .per strong{font-stretch:62%;font-weight:800;font-size:clamp(30px,3.6vw,56px);line-height:1;color:var(--blue-l);font-variant-numeric:tabular-nums}
+.per+.per{margin-top:16px}
+.per+.per strong{color:#fff}
 .result .note{margin-top:22px}
 
 /* standard */
@@ -546,12 +548,12 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   <div class="badge-core" aria-hidden="true">✓</div>
   <div class="hero-foot">
     <dl class="spec mono">
-      <div><dt>Model</dt><dd>Per qualified call + tech fee</dd></div>
-      <div><dt>Term</dt><dd>Month to month</dd></div>
+      <div><dt>Model</dt><dd>$250 per qualified call</dd></div>
+      <div><dt>Term</dt><dd>No retainer, cancel anytime</dd></div>
       <div><dt>Guarantee</dt><dd>Doesn't fit, that call is free</dd></div>
     </dl>
     <div>
-      <p>Arlo books introduction calls between your firm and business owners who fit: above your minimum, inside your niche, screened before they reach your calendar. You pay a per-call fee only for calls that qualify, plus a flat monthly tech fee.</p>
+      <p>Arlo books introduction calls between your firm and business owners who fit: above your minimum, inside your niche, screened before they reach your calendar. You pay $250 per qualified call. No retainer, no monthly fee.</p>
       <div class="hero-cta">
         <a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book an intro call <span class="arr">↗</span></a>
         <a class="btn ghost" href="#standard">See the standard <span class="arr">↓</span></a>
@@ -668,6 +670,7 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
       <span class="mono">Total fees from one client who fits</span>
       <b id="ltv">$72,000</b>
       <div class="per"><span class="mono">What each qualified call is worth to you</span><strong id="perc">$18,000</strong></div>
+      <div class="per"><span class="mono">What each qualified call costs you</span><strong>$250</strong></div>
       <p class="mono note">Your numbers, plain arithmetic. Not a promise of results.</p>
     </div>
   </div>
@@ -701,8 +704,8 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   <details><summary><span class="n">Q.04</span>How soon do calls start?<span class="pm">+</span></summary><p>Plan on about two weeks from the onboarding call to the first emails. The list gets built, the copy gets written, and nothing sends until you've approved it. Calls follow replies, so timing varies and we don't promise a number.</p></details>
   <details><summary><span class="n">Q.05</span>Won't cold email hurt our name?<span class="pm">+</span></summary><p>It goes out from Arlo's domains, never yours. You approve the copy and the list first. The tone is short, plain and specific, the way one professional writes to another.</p></details>
   <details><summary><span class="n">Q.06</span>What happens in tax season?<span class="pm">+</span></summary><p>We work around your calendar. Tell us the weeks to stay quiet and we book calls for after the deadline, or limit them to business clients you'd onboard anyway.</p></details>
-  <details><summary><span class="n">Q.07</span>How do you charge?<span class="pm">+</span></summary><p>Two parts. A flat monthly tech fee, which covers the domains and inboxes we run for you. And a fee for each qualified call that takes place. The per-call rate depends on what a client is worth to your firm and who we're targeting, and we set it together on the intro call. It's a marketing fee for a booked conversation, never a share of client fees. In states that treat per-call fees differently for CPA firms, we work on a flat monthly fee instead.</p></details>
-  <details><summary><span class="n">Q.08</span>We've been burned by marketers.<span class="pm">+</span></summary><p>Fair. That's why there's no long contract and no paying for "leads". You see the emails before they go, you set the standard for a call, and you pay the per-call fee only when one meets it.</p></details>
+  <details><summary><span class="n">Q.07</span>How do you charge?<span class="pm">+</span></summary><p>$250 for each qualified call that takes place. No retainer and no monthly fee. If a call misses one of your five checks, or the owner doesn't show, you don't pay for it. It's a marketing fee for a booked conversation, never a share of client fees. In states that treat per-call fees differently for CPA firms, we work on a flat monthly fee instead.</p></details>
+  <details><summary><span class="n">Q.08</span>We've been burned by marketers.<span class="pm">+</span></summary><p>Fair. That's why there's no retainer, no long contract and no paying for "leads". You see the emails before they go, you set the standard for a call, and you pay only when a call meets it.</p></details>
 </section>
 
 <section class="cta" id="book">
@@ -739,7 +742,7 @@ const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
 const once = (el, fn, th = .35) => { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(e.target); o.unobserve(e.target); } }), {threshold: th}); o.observe(el); };
 
 // ticker
-const items = ["Above your minimum","Inside your niche","Screened before the call","Pay per qualified call","No long contract","You approve every word","On top of your referrals","Month to month"];
+const items = ["Above your minimum","Inside your niche","Screened before the call","Pay per qualified call","No retainer","You approve every word","On top of your referrals","Cancel anytime"];
 const run = items.map(t => `<span>${t}</span><span><i>✳</i></span>`).join("");
 $("tick").innerHTML = run + run;
 
