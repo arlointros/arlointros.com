@@ -8,6 +8,14 @@
 <meta property="og:title" content="Arlo Intros — Not more clients. Better ones.">
 <meta property="og:description" content="Introduction calls for accounting firms, with business owners who fit. Above your minimum, inside your niche, screened first.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://arlointros.com/">
+<meta property="og:site_name" content="Arlo Intros">
+<meta property="og:image" content="https://arlointros.com/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arlo Intros. For accounting firms. Not more clients. Better ones.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arlointros.com/assets/og.png">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231A2BFF'/%3E%3Cpath d='M15 34l12 12 22-28' stroke='%23fff' stroke-width='8' fill='none'/%3E%3C/svg%3E">
 <script>(function(){var c="js";try{if(sessionStorage.getItem("arlo"))c+=" seen";sessionStorage.setItem("arlo","1")}catch(e){}document.documentElement.className=c})()</script>
@@ -372,6 +380,14 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   .filter-lead{padding-bottom:0}
   summary{grid-template-columns:38px 1fr 26px}
   details p{padding:0 0 24px 54px}
+  /* shorter phone page: tighter spacing, hero sample sheet hidden (the intro note shows the same example) */
+  section{padding-top:52px;padding-bottom:52px}
+  #sheet,.sheet-note{display:none}
+  .cell{aspect-ratio:1.12}
+  .tacc li{padding:11px 16px}
+  .chk{padding:17px 0}
+  .portrait{aspect-ratio:1/1}
+  .portrait img{object-position:50% 42%}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -530,12 +546,12 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   <div class="badge-core" aria-hidden="true">✓</div>
   <div class="hero-foot">
     <dl class="spec mono">
-      <div><dt>Model</dt><dd>Tech fee + per qualified call</dd></div>
+      <div><dt>Model</dt><dd>Per qualified call + tech fee</dd></div>
       <div><dt>Term</dt><dd>Month to month</dd></div>
       <div><dt>Guarantee</dt><dd>Doesn't fit, that call is free</dd></div>
     </dl>
     <div>
-      <p>Arlo books introduction calls between your firm and business owners who fit: above your minimum, inside your niche, screened before they reach your calendar. You pay a flat monthly tech fee, plus a per-call fee only for calls that qualify.</p>
+      <p>Arlo books introduction calls between your firm and business owners who fit: above your minimum, inside your niche, screened before they reach your calendar. You pay a per-call fee only for calls that qualify, plus a flat monthly tech fee.</p>
       <div class="hero-cta">
         <a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book an intro call <span class="arr">↗</span></a>
         <a class="btn ghost" href="#standard">See the standard <span class="arr">↓</span></a>
