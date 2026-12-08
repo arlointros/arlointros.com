@@ -509,7 +509,6 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   <div class="hero-meta mono">
     <span>Introduction calls, booked for you</span>
     <span class="tax" id="tax"></span>
-    <span id="clock"></span>
   </div>
   <div class="hero-l">
     <p class="eyebrow"><span>For CPA, accounting and bookkeeping firms</span></p>
@@ -710,9 +709,7 @@ const $ = id => document.getElementById(id);
 const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
 const once = (el, fn, th = .35) => { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(e.target); o.unobserve(e.target); } }), {threshold: th}); o.observe(el); };
 
-// clock, year, tax-season countdown
-const tickClock = () => { $("clock").textContent = "Your time " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"}); };
-tickClock(); setInterval(tickClock, 1000);
+// year, tax-season countdown
 const now = new Date();
 $("yr").textContent = now.getFullYear();
 let apr = new Date(now.getFullYear(), 3, 15);
