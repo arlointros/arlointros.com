@@ -58,12 +58,6 @@ body::after{content:"";position:fixed;top:0;bottom:0;left:var(--pad);right:var(-
 @keyframes load{to{transform:scaleX(1)}}
 @keyframes rise{from{transform:translateY(108%)}to{transform:none}}
 
-/* ticker */
-.ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap}
-.ticker div{display:inline-block;padding:9px 0;animation:tick 40s linear infinite}
-.ticker span{margin:0 22px}
-.ticker i{font-style:normal;color:var(--blue-l)}
-@keyframes tick{to{transform:translateX(-50%)}}
 
 /* nav */
 nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);background:rgba(242,242,240,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -98,11 +92,6 @@ nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
 .hero .line:nth-child(2)>span{animation-delay:calc(var(--d) + .09s)}
 .hero .line:nth-child(3)>span{animation-delay:calc(var(--d) + .18s)}
 .ch{display:inline-block;transition:font-stretch .45s ease-out}
-.badge,.badge-core{position:absolute;right:calc(var(--pad) + 1vw);top:clamp(70px,9vw,150px);width:clamp(92px,12.5vw,190px);aspect-ratio:1}
-.badge{animation:spin 22s linear infinite}
-.badge text{font-family:var(--mono);font-size:6px;letter-spacing:0;font-weight:500;fill:var(--ink)}
-.badge-core{display:grid;place-items:center;font-stretch:62%;font-weight:900;font-size:clamp(22px,3.3vw,50px);color:var(--blue)}
-@keyframes spin{to{transform:rotate(360deg)}}
 .hero-foot{display:grid;grid-template-columns:1fr minmax(0,560px);gap:40px;align-items:end;margin-top:clamp(26px,4vw,56px);padding-bottom:clamp(30px,4.5vw,60px)}
 .hero-foot p{font-size:clamp(17px,1.5vw,21px);line-height:1.42;max-width:38ch;text-wrap:pretty}
 .hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
@@ -208,12 +197,6 @@ input[type=range]:focus{outline:none}
 .step:hover h3{font-stretch:74%}
 .step:hover .go{transform:translate(4px,-4px)}
 
-/* band */
-.band{overflow:hidden;white-space:nowrap;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:.34em 0 .28em;font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(2.3rem,5.6vw,6rem);line-height:1}
-.band-in{display:inline-block;animation:tick 55s linear infinite}
-.band:hover .band-in{animation-play-state:paused}
-.band span{margin-right:.34em}
-.band i{font-style:normal;color:var(--blue);margin-right:.34em}
 
 /* t-account */
 .tacc-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.6fr);gap:clamp(30px,6vw,110px);align-items:end;margin-bottom:clamp(30px,4vw,56px)}
@@ -354,7 +337,6 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   .hero-meta .tax{display:none}
   .hero-foot{grid-template-columns:1fr}
   .spec{order:2;max-width:none}
-  .badge,.badge-core{display:none}
   .row{grid-template-columns:86px 1fr 108px}
   .row>div:nth-child(3),.row>div:nth-child(4){display:none}
   .row>div{padding:13px 12px}
@@ -419,8 +401,6 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   .hero-cta .btn{padding:12px 14px}
   .spec{grid-column:1/-1;grid-row:3;max-width:none;grid-template-columns:repeat(3,1fr);margin-top:clamp(16px,3vh,34px);border-top:1px solid var(--line)}
   .spec div{border:0!important;grid-template-columns:auto 1fr;gap:10px;padding:14px 0 0}
-  .badge,.badge-core{right:calc(var(--pad) + var(--aside) + var(--gap) + 1vw);top:clamp(56px,9vh,110px);width:clamp(84px,13vh,150px)}
-  .badge-core{font-size:clamp(20px,3.6vh,42px)}
   .hero .sheet{margin:clamp(12px,2.2vh,22px) 0 0}
   .hero .sheet .row{grid-template-columns:78px 1fr 104px;font-size:11.5px}
   .hero .sheet .row>div:nth-child(3),.hero .sheet .row>div:nth-child(4){display:none}
@@ -455,7 +435,6 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   .tacc li small{margin-top:0;font-size:clamp(12.5px,1.75vh,14.5px)}
   .tacc li .mono{padding-top:0}
   .thatsit{padding-top:clamp(8px,1.6vh,20px);font-size:min(6.4vw,10vh)}
-  .band{font-size:min(5.6vw,6.2vh)}
   /* 05 standard */
   .std{align-items:center}
   .std-l{position:static;align-self:center}
@@ -512,7 +491,6 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
 
 <div class="intro" aria-hidden="true"><b><span>ARLO</span></b><em class="mono">Screening the list</em><i></i></div>
 
-<div class="ticker mono" aria-hidden="true"><div id="tick"></div></div>
 
 <nav>
   <a class="logo" href="#top" aria-label="Arlo Intros, home">ARLO<sup>(INTROS)</sup></a>
@@ -541,11 +519,6 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
     <span class="line"><span class="blue">Better ones.</span></span>
   </h1>
   </div>
-  <svg class="badge" viewBox="0 0 100 100" aria-hidden="true">
-    <defs><path id="circ" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs>
-    <text><textPath href="#circ" textLength="246" lengthAdjust="spacing">ABOVE YOUR MINIMUM · INSIDE YOUR NICHE · ON YOUR CALENDAR ·</textPath></text>
-  </svg>
-  <div class="badge-core" aria-hidden="true">✓</div>
   <div class="hero-foot">
     <dl class="spec mono">
       <div><dt>Model</dt><dd>Pay per qualified call</dd></div>
@@ -572,7 +545,6 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
 </div>
 <p class="sheet-note mono">Illustration of what lands on your calendar. Not client data.</p>
 
-<div class="band" aria-hidden="true"><div class="band-in" id="band"></div></div>
 
 <section class="dark" id="filter">
   <div class="sec-head mono"><span>01 / The filter</span><span>A filter, not a firehose</span></div>
@@ -741,15 +713,6 @@ const $ = id => document.getElementById(id);
 const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
 const once = (el, fn, th = .35) => { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(e.target); o.unobserve(e.target); } }), {threshold: th}); o.observe(el); };
 
-// ticker
-const items = ["Above your minimum","Inside your niche","Screened before the call","Pay per qualified call","No retainer","You approve every word","On top of your referrals","Cancel anytime"];
-const run = items.map(t => `<span>${t}</span><span><i>✳</i></span>`).join("");
-$("tick").innerHTML = run + run;
-
-// scroll band
-const bandRun = `<span>Built for CPA firms</span><i>✳</i><span>Bookkeeping firms</span><i>✳</i><span>Outsourced accounting firms</span><i>✳</i><span>Fractional CFO firms</span><i>✳</i>`;
-$("band").innerHTML = bandRun.repeat(4);
-
 // clock, year, tax-season countdown
 const tickClock = () => { $("clock").textContent = "Your time " + new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"}); };
 tickClock(); setInterval(tickClock, 1000);
@@ -875,7 +838,7 @@ if (fine) {
     els.forEach(function(s){ s.style.zoom = ""; s.style.minHeight = ""; });
     if (!mq.matches) { off(); return; }
     on();
-    var nav = document.querySelector("nav").offsetHeight, tick = document.querySelector(".ticker").offsetHeight;
+    var nav = document.querySelector("nav").offsetHeight, tick = 0;
     document.documentElement.style.setProperty("--navh", nav + "px");
     els.forEach(function(s){ var page = innerHeight - nav - (s === hero ? tick : 0), h = s.getBoundingClientRect().height; if (h > page + 1) { var z = Math.max(.72, page / h); for (var i = 0; i < 4; i++) { s.style.zoom = z; s.style.minHeight = (page / z) + "px"; var hh = s.getBoundingClientRect().height; if (hh <= page + 1 || z <= .72) break; z = Math.max(.72, z * page / hh); } } });
   }
