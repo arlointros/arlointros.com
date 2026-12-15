@@ -488,7 +488,7 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
   .cta h2{font-size:min(19vw,36vh);margin-bottom:clamp(14px,3vh,40px)}
 }
 
-/* 2026-12-14: Luke's headline and guarantee in the original design */
+/* headline sizes */
 .hero h1{font-size:clamp(2.9rem,7vw,10rem)}
 .hero h1 .wd{display:inline-block;white-space:nowrap}
 .g-h{font-size:clamp(2.3rem,6vw,6.8rem);margin-bottom:34px}
@@ -579,6 +579,14 @@ details p+p{margin-top:-14px}
 @media (max-width:860px){.q5 ul{grid-template-columns:1fr;gap:0}.q5 li{display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:12px 0;border-bottom:1px solid rgba(242,242,240,.2)}.q5 li .bx{grid-row:1 / span 2}.q5 li b{margin:2px 0 3px}.q5 li small{grid-column:2}}
 .hero-foot p.hero-sub{font-size:clamp(19px,1.9vw,27px);line-height:1.3;max-width:34ch;font-weight:500}
 @media (max-width:860px){#standard{overflow-x:clip}}
+/* booking calendar on the page (Cal.com, event arlointros/intro) */
+.book-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 60px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,40px)}
+.cta .book-top h2{font-size:clamp(4rem,11vw,12rem);margin-bottom:0}
+.calbox{background:#fff;color:var(--ink);min-height:540px;padding:24px 0 0;position:relative;z-index:41;overflow:hidden}
+.calbox .cal-load{position:absolute;left:24px;top:22px;font-size:11.5px;color:var(--mute);max-width:none}
+.cta .cal-alt{font-size:11.5px;margin-top:14px;max-width:none}
+.cal-alt a{border-bottom:1px solid rgba(255,255,255,.6)}
+@media (max-width:860px){.calbox{min-height:640px;margin:0 -8px}}
 </style>
 </head>
 <body>
@@ -591,11 +599,11 @@ details p+p{margin-top:-14px}
   <ul class="mono">
     <li><a href="#method">How it works</a></li>
     <li><a href="#standard">The standard</a></li>
-    <li><a href="#options">Options</a></li>
     <li><a href="#who">Who</a></li>
+    <li><a href="#options">Options</a></li>
     <li><a href="#faq">Questions</a></li>
   </ul>
-  <a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book A Call <span class="arr">↗</span></a>
+  <a class="btn" data-book href="#book">Book A Call <span class="arr">↓</span></a>
   <div class="prog" id="prog"></div>
 </nav>
 
@@ -614,7 +622,7 @@ details p+p{margin-top:-14px}
   </div>
   <div class="hero-foot">
     <div><p class="hero-sub">We email business owners for you and book the ones who fit onto your calendar.</p>
-      <div class="hero-cta"><a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book A Call <span class="arr">↗</span></a></div></div>
+      <div class="hero-cta"><a class="btn" data-book href="#book">Book A Call <span class="arr">↓</span></a></div></div>
     <div hidden></div>
   </div>
 </header>
@@ -644,7 +652,7 @@ details p+p{margin-top:-14px}
       <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>Above your minimum</h4><p>They've heard your rough monthly fee before they book, and they still want the call. Price shoppers don't get through.</p></div></div>
       <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>Work you want more of</h4><p>Monthly books, outsourced accounting, advisory or CFO work. You choose what we book for.</p></div></div>
       <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>They show up</h4><p>A no-show doesn't count as a qualified call.</p></div></div>
-      <div class="free"><b>Doesn't fit? It doesn't get booked.</b><a class="btn ghost" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener" style="color:#F2F2F0;border-color:#F2F2F0">Book A Call <span class="arr">↗</span></a></div>
+      <div class="free"><b>Doesn't fit? It doesn't get booked.</b><a class="btn ghost" data-book href="#book" style="color:#F2F2F0;border-color:#F2F2F0">Book A Call <span class="arr">↓</span></a></div>
     </div>
     <div class="std-b">
       <h3 class="display">Every call comes<br>with a note.</h3>
@@ -665,34 +673,8 @@ details p+p{margin-top:-14px}
   </div>
 </section>
 
-<section id="options">
-  <div class="sec-head mono"><span>03 / Two options</span><span>In house, or with us</span></div>
-  <h2 class="display h2l opt-h"><span class="line"><span>Option 1 <span class="blue">vs. Option 2.</span></span></span></h2>
-  <div class="opts">
-    <div class="opt no">
-      <p class="mono lab">Option 1</p>
-      <h3 class="display">Do this in house</h3>
-      <ul>
-        <li><span class="mk">✕</span><div>6 months of trial and error<small>To learn the domains, inboxes, warm-up, lists and copy.</small></div></li>
-        <li><span class="mk">✕</span><div>Hours every day managing it<small>Someone has to answer every reply and chase every booking.</small></div></li>
-        <li><span class="mk">✕</span><div>A full-time hire<small>Salary and benefits, whether the calls fit or not.</small></div></li>
-      </ul>
-    </div>
-    <div class="opt yes">
-      <p class="mono lab">Option 2</p>
-      <h3 class="display">Partner with us</h3>
-      <ul>
-        <li><span class="mk">✓</span><div>New clients beyond referrals<small>A channel you control, on top of the referrals you already get.</small></div></li>
-        <li><span class="mk">✓</span><div>Qualified calls on your calendar<small>Completely done for you.</small></div></li>
-        <li><span class="mk">✓</span><div>Your hours stay on client work<small>You take the calls. We do the rest.</small></div></li>
-      </ul>
-      <a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book A Call <span class="arr">↗</span></a>
-    </div>
-  </div>
-</section>
-
 <section id="who">
-  <div class="sec-head mono"><span>04 / Who's behind it</span><span>Who runs your campaign</span></div>
+  <div class="sec-head mono"><span>03 / Who's behind it</span><span>Who runs your campaign</span></div>
   <div class="about">
     <figure class="portrait rv"><img src="assets/brian.jpg" alt="Brian Liu, founder of Arlo" loading="lazy"></figure>
     <div>
@@ -712,6 +694,32 @@ details p+p{margin-top:-14px}
   </div>
 </section>
 
+<section id="options">
+  <div class="sec-head mono"><span>04 / Two options</span><span>In house, or with us</span></div>
+  <h2 class="display h2l opt-h"><span class="line"><span>Option 1 <span class="blue">vs. Option 2.</span></span></span></h2>
+  <div class="opts">
+    <div class="opt no">
+      <p class="mono lab">Option 1</p>
+      <h3 class="display">Do this in house</h3>
+      <ul>
+        <li><span class="mk">✕</span><div>6 months of trial and error<small>To learn the domains, inboxes, warm-up, lists and copy.</small></div></li>
+        <li><span class="mk">✕</span><div>Hours every day managing it<small>Someone has to answer every reply and chase every booking.</small></div></li>
+        <li><span class="mk">✕</span><div>A full-time hire<small>Salary and benefits, whether the calls fit or not.</small></div></li>
+      </ul>
+    </div>
+    <div class="opt yes">
+      <p class="mono lab">Option 2</p>
+      <h3 class="display">Partner with us</h3>
+      <ul>
+        <li><span class="mk">✓</span><div>New clients beyond referrals<small>A channel you control, on top of the referrals you already get.</small></div></li>
+        <li><span class="mk">✓</span><div>Qualified calls on your calendar<small>Completely done for you.</small></div></li>
+        <li><span class="mk">✓</span><div>Your hours stay on client work<small>You take the calls. We do the rest.</small></div></li>
+      </ul>
+      <a class="btn" data-book href="#book">Book A Call <span class="arr">↓</span></a>
+    </div>
+  </div>
+</section>
+
 <section id="faq" style="padding-top:0">
   <div class="sec-head mono"><span>05 / Questions</span><span>The ones partners ask</span></div>
   <details><summary><span class="n">Q.01</span>Is this for a firm like ours?<span class="pm">+</span></summary><p>It's built for CPA firms, bookkeeping firms, outsourced accounting firms and fractional CFO firms, from one-person practices to about 50 people, that want more business owners as clients on a monthly fee. It isn't for practices that mainly want individual tax returns.</p></details>
@@ -725,16 +733,17 @@ details p+p{margin-top:-14px}
   <details><summary><span class="n">Q.09</span>We're at capacity, and tax season is coming.<span class="pm">+</span></summary><p>Most good firms are. The point is better clients: owners above your minimum, so you can let go of the ones you'd rather not keep. We cap the calls at what you can take, and we stay quiet in the weeks you tell us to.</p></details>
 </section>
 
-<section class="cta" id="book">
-  <div class="sec-head mono"><span>06 / Next</span></div>
-  <h2 class="display h2l"><span class="line"><span>Let's talk.</span></span></h2>
-  <div class="cta-row">
+<section class="cta" id="book" data-nofit>
+  <div class="sec-head mono"><span>06 / Next</span><span>Pick a time</span></div>
+  <div class="book-top">
+    <h2 class="display h2l"><span class="line"><span>Let's talk.</span></span></h2>
     <div>
-      <p>A short call to see whether we're a fit.</p>
+      <p>A short call to see whether we're a fit. Pick a time that works for you.</p>
       <a class="mono mail" href="mailto:brian@arlointros.com">brian@arlointros.com</a>
     </div>
-    <a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book A Call <span class="arr">↗</span></a>
   </div>
+  <div class="calbox" id="cal"><p class="mono cal-load">Loading the calendar</p></div>
+  <p class="mono cal-alt">Calendar not showing? <a href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Open it in a new tab ↗</a></p>
 </section>
 
 <footer>
@@ -750,10 +759,6 @@ details p+p{margin-top:-14px}
 <div class="cur" id="cur"></div>
 
 <script>
-// Booking link (Cal.com, event "Call With Arlo").
-const BOOKING_URL = "https://cal.com/arlointros/intro";
-document.querySelectorAll("[data-book]").forEach(a => { a.href = BOOKING_URL; if (BOOKING_URL.startsWith("http")) { a.target = "_blank"; a.rel = "noopener"; } });
-
 const $ = id => document.getElementById(id);
 const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
 const once = (el, fn, th = .35) => { const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fn(e.target); o.unobserve(e.target); } }), {threshold: th}); o.observe(el); };
@@ -854,6 +859,24 @@ if (fine) {
   var t; function later(){ clearTimeout(t); t = setTimeout(fit, 140); }
   fit(); addEventListener("resize", later); addEventListener("load", later);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
+})();
+</script>
+<script>
+/* Booking calendar: loads when the visitor gets near it. If Cal.com is blocked, the link under it still works. */
+(function(){
+  var box = document.getElementById("cal"), done = false;
+  function load(){
+    if (done) return; done = true;
+    (function (C, A, L) { var p = function (a, ar) { a.q.push(ar); }; var d = C.document; C.Cal = C.Cal || function () { var cal = C.Cal, ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { var api = function () { p(api, arguments); }, namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+    Cal("init", "intro", {origin: "https://app.cal.com"});
+    Cal.ns.intro("inline", {elementOrSelector: "#cal", config: {layout: "month_view", theme: "light"}, calLink: "arlointros/intro"});
+    Cal.ns.intro("ui", {theme: "light", cssVarsPerTheme: {light: {"cal-brand": "#1A2BFF"}}, hideEventTypeDetails: false, layout: "month_view"});
+    Cal.ns.intro("on", {action: "linkReady", callback: function(){ var l = box.querySelector(".cal-load"); if (l) l.remove(); }});
+  }
+  if (!("IntersectionObserver" in window)) { load(); return; }
+  var o = new IntersectionObserver(function(es){ if (es.some(function(e){ return e.isIntersecting; })) { o.disconnect(); load(); } }, {rootMargin: "1400px 0px"});
+  o.observe(box);
+  document.querySelectorAll("[data-book]").forEach(function(a){ a.addEventListener("click", load); });
 })();
 </script>
 </body>
