@@ -503,7 +503,6 @@ details p+p{margin-top:-14px}
 .steps4{display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);position:relative;z-index:41;background:var(--paper)}
 .st4{padding:22px 22px 28px;border-right:1px solid var(--ink);position:relative}
 .st4:last-child{border-right:0}
-.st4:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:30px;width:32px;height:32px;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:15px;z-index:2}
 .st4-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .st4 .num{font-stretch:62%;font-weight:800;font-size:clamp(3.6rem,6.4vw,7rem);line-height:.8;color:var(--blue)}
 .st4 .who{border:1px solid var(--ink);padding:4px 8px;font-size:10.5px;white-space:nowrap;margin-right:14px}
@@ -537,10 +536,9 @@ details p+p{margin-top:-14px}
 .five li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:clamp(15.5px,1.25vw,18px)}
 .five .bx{width:26px;height:26px;background:var(--blue);display:grid;place-items:center}
 .five .bx svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:3}
-.gwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:center}
-.gnum{font-size:clamp(7rem,24vw,26rem);line-height:.78;color:var(--blue-l);white-space:nowrap}
 .gtxt>.mono{margin-bottom:12px;font-size:13px}
-.gtxt .g-h{font-size:clamp(2rem,4.4vw,5.2rem);margin-bottom:28px}
+.gtxt .g-h{font-size:clamp(2.5rem,7.2vw,8.6rem);margin-bottom:26px}
+.g-plain{font-size:clamp(17px,1.5vw,22px);margin-bottom:28px}
 .opt-h{font-size:clamp(2.6rem,6.4vw,7rem);margin-bottom:clamp(20px,3vw,40px)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:22px;position:relative;z-index:41;align-items:stretch}
 .opt{border:2px solid var(--ink);padding:26px 28px 30px;background:var(--paper)}
@@ -561,11 +559,11 @@ details p+p{margin-top:-14px}
 .opt.yes small{color:rgba(255,255,255,.88)}
 .opt.yes .btn{margin-top:18px;background:#fff;color:var(--ink);border-color:#fff}
 .opt.yes .btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-@media (max-width:1100px){.steps4{grid-template-columns:1fr 1fr}.st4:nth-child(2){border-right:0}.st4:nth-child(-n+2){border-bottom:1px solid var(--ink)}.st4:nth-child(2)::after{display:none}}
+@media (max-width:1100px){.steps4{grid-template-columns:1fr 1fr}.st4:nth-child(2){border-right:0}.st4:nth-child(-n+2){border-bottom:1px solid var(--ink)}}
 @media (max-width:860px){
-  .steps4{grid-template-columns:1fr}.st4{border-right:0;border-bottom:1px solid var(--ink)}.st4:last-child{border-bottom:0}.st4::after{display:none!important}
+  .steps4{grid-template-columns:1fr}.st4{border-right:0;border-bottom:1px solid var(--ink)}.st4:last-child{border-bottom:0}
   .wrow{grid-template-columns:1fr}.wrow.flip .wtxt{order:0}
-  .gwrap{grid-template-columns:1fr}.gnum{font-size:clamp(6rem,34vw,12rem)}
+  
   .opts{grid-template-columns:1fr}.opt.yes{box-shadow:6px 6px 0 var(--ink)}.mock{box-shadow:6px 6px 0 var(--ink)}
 }
 
@@ -637,10 +635,10 @@ details p+p{margin-top:-14px}
 <section class="dark" id="guarantee">
   <div class="sec-head mono"><span>02 / Our results-based guarantee</span><span>Or you don't pay</span></div>
   <div class="gwrap">
-    <div class="gnum display" aria-hidden="true">8–20</div>
     <div class="gtxt">
       <p class="mono">We'll guarantee you</p>
-      <h2 class="display h2l g-h" aria-label="We'll guarantee you 8-20 booked sales calls every 30 days completely done for you, or you don't pay."><span class="line"><span>Booked Sales Calls</span></span><span class="line"><span>Every 30 Days,</span></span><span class="line"><span>Completely Done For You,</span></span><span class="line"><span class="blue">Or You Don't Pay.</span></span></h2>
+      <h2 class="display h2l g-h" aria-label="We'll guarantee you 8 to 20 booked sales calls every 30 days, completely done for you, or you don't pay."><span class="line"><span>8 to 20 Booked Sales Calls</span></span><span class="line"><span>Every 30 Days,</span></span><span class="line"><span>Completely Done For You,</span></span><span class="line"><span class="blue">Or You Don't Pay.</span></span></h2>
+      <p class="g-plain">Fewer than 8 qualified calls in 30 days? You don't pay anything for that month.</p>
       <div class="hero-cta"><a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book A Call <span class="arr">↗</span></a></div>
     </div>
   </div>
