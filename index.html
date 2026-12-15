@@ -494,6 +494,91 @@ footer{background:var(--ink);color:var(--paper);padding:26px var(--pad) 0;overfl
 .dark .btn{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .dark .btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 details p+p{margin-top:-14px}
+.tacc.one{grid-template-columns:1fr}
+.tacc.one>div:first-child{border-right:0}
+.tacc.even{grid-template-columns:1fr 1fr}
+@media (max-width:860px){.tacc.even{grid-template-columns:1fr}.tacc.even>div:first-child{border-right:0;border-bottom:4px solid var(--ink)}}
+
+/* clearer section graphics (draft 2026-12-14) */
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);border-top:4px solid var(--ink);border-bottom:1px solid var(--ink);position:relative;z-index:41;background:var(--paper)}
+.st4{padding:22px 22px 28px;border-right:1px solid var(--ink);position:relative}
+.st4:last-child{border-right:0}
+.st4:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:30px;width:32px;height:32px;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:15px;z-index:2}
+.st4-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.st4 .num{font-stretch:62%;font-weight:800;font-size:clamp(3.6rem,6.4vw,7rem);line-height:.8;color:var(--blue)}
+.st4 .who{border:1px solid var(--ink);padding:4px 8px;font-size:10.5px;white-space:nowrap;margin-right:14px}
+.st4 h3{font-stretch:78%;font-weight:700;font-size:clamp(20px,1.9vw,27px);letter-spacing:-.014em;line-height:1.1;margin:22px 0 8px}
+.st4 p{font-size:15px;color:var(--body)}
+.what-h{font-size:clamp(2.4rem,5.4vw,6rem);margin-bottom:clamp(18px,3vw,40px)}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,100px);align-items:center;padding:clamp(30px,4.5vw,64px) 0;border-top:1px solid var(--ink)}
+.wrow.flip .wtxt{order:2}
+.part{color:var(--mute);margin-bottom:10px}
+.wtxt h3{font-stretch:78%;font-weight:700;font-size:clamp(26px,3vw,44px);line-height:1.02;letter-spacing:-.02em;margin-bottom:14px}
+.wtxt>p:not(.part){color:var(--body);max-width:46ch;font-size:clamp(16px,1.25vw,18.5px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);padding:6px 10px;display:inline-flex;gap:7px;align-items:center;background:var(--paper);position:relative;z-index:41}
+.chip::before{content:"✓";color:var(--blue);font-weight:700}
+.wgfx{position:relative;z-index:41}
+.mock{background:#fff;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
+.mock-h{display:flex;justify-content:space-between;padding:10px 16px;background:var(--ink);color:var(--paper)}
+.mock-r{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);font-size:14.5px}
+.mock-r span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-top:2px}
+.mock-b{padding:16px;font-size:15.5px;line-height:1.45}
+.mock-reply{margin:0 16px 16px;padding:12px 14px;background:var(--blue);color:#fff;font-size:15.5px}
+.mock-reply .mono{display:block;opacity:.8;margin-bottom:4px;font-size:10.5px}
+.flow{background:var(--paper);border:2px solid var(--ink);padding:22px 20px 14px}
+.fl{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.fl i{display:block;flex:none;height:46px;width:var(--w);background:var(--ink)}
+.fl.on i{background:var(--blue)}
+.fl span{font-stretch:78%;font-weight:700;font-size:clamp(15px,1.3vw,18px);line-height:1.15}
+.fl.on span{color:var(--blue)}
+.flow-note{color:var(--mute);margin-top:12px;font-size:10.5px}
+.five{list-style:none;margin-top:18px;border-top:1px solid var(--line)}
+.five li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:clamp(15.5px,1.25vw,18px)}
+.five .bx{width:26px;height:26px;background:var(--blue);display:grid;place-items:center}
+.five .bx svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:3}
+.gwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:center}
+.gnum{font-size:clamp(7rem,24vw,26rem);line-height:.78;color:var(--blue-l);white-space:nowrap}
+.gtxt>.mono{margin-bottom:12px;font-size:13px}
+.gtxt .g-h{font-size:clamp(2rem,4.4vw,5.2rem);margin-bottom:28px}
+.opt-h{font-size:clamp(2.6rem,6.4vw,7rem);margin-bottom:clamp(20px,3vw,40px)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:22px;position:relative;z-index:41;align-items:stretch}
+.opt{border:2px solid var(--ink);padding:26px 28px 30px;background:var(--paper)}
+.opt .lab{margin-bottom:8px}
+.opt h3{font-size:clamp(2rem,3.8vw,4rem)}
+.opt ul{list-style:none;margin:20px 0 4px}
+.opt li{display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start;padding:16px 0;border-top:1px solid var(--line);font-stretch:78%;font-weight:700;font-size:clamp(18px,1.8vw,25px);line-height:1.12;letter-spacing:-.012em}
+.opt li small{display:block;font-stretch:100%;font-weight:400;font-size:15px;line-height:1.4;letter-spacing:0;margin-top:5px}
+.opt .mk{width:32px;height:32px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:20px;line-height:1}
+.opt.no{border-color:#bdbdb9;color:#6c6c69}
+.opt.no .lab{color:#D7372F}
+.opt.no .mk{border:2px solid #D7372F;color:#D7372F}
+.opt.no small{color:#7d7d7a}
+.opt.yes{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:10px 10px 0 var(--ink)}
+.opt.yes .lab{color:rgba(255,255,255,.8)}
+.opt.yes li{border-color:rgba(255,255,255,.3)}
+.opt.yes .mk{background:#fff;color:var(--blue)}
+.opt.yes small{color:rgba(255,255,255,.88)}
+.opt.yes .btn{margin-top:18px;background:#fff;color:var(--ink);border-color:#fff}
+.opt.yes .btn:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:1100px){.steps4{grid-template-columns:1fr 1fr}.st4:nth-child(2){border-right:0}.st4:nth-child(-n+2){border-bottom:1px solid var(--ink)}.st4:nth-child(2)::after{display:none}}
+@media (max-width:860px){
+  .steps4{grid-template-columns:1fr}.st4{border-right:0;border-bottom:1px solid var(--ink)}.st4:last-child{border-bottom:0}.st4::after{display:none!important}
+  .wrow{grid-template-columns:1fr}.wrow.flip .wtxt{order:0}
+  .gwrap{grid-template-columns:1fr}.gnum{font-size:clamp(6rem,34vw,12rem)}
+  .opts{grid-template-columns:1fr}.opt.yes{box-shadow:6px 6px 0 var(--ink)}.mock{box-shadow:6px 6px 0 var(--ink)}
+}
+
+.q5{margin-top:clamp(30px,4.5vw,64px);border-top:1px solid rgba(242,242,240,.35);padding-top:18px}
+.q5-h{color:var(--blue-l);margin-bottom:16px;font-size:12.5px}
+.q5 ul{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.q5 li b{display:block;font-stretch:78%;font-weight:700;font-size:clamp(17px,1.5vw,22px);line-height:1.1;margin:12px 0 5px}
+.q5 li small{display:block;font-size:14.5px;line-height:1.4;color:rgba(242,242,240,.72)}
+.q5 .bx{width:30px;height:30px;background:var(--blue);display:grid;place-items:center}
+.q5 .bx svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:3}
+.q5-f{margin-top:18px;font-stretch:78%;font-weight:700;font-size:clamp(17px,1.5vw,22px)}
+@media (max-width:860px){.q5 ul{grid-template-columns:1fr;gap:0}.q5 li{display:grid;grid-template-columns:30px 1fr;column-gap:12px;padding:12px 0;border-bottom:1px solid rgba(242,242,240,.2)}.q5 li .bx{grid-row:1 / span 2}.q5 li b{margin:2px 0 3px}.q5 li small{grid-column:2}}
+.hero-foot p.hero-sub{font-size:clamp(19px,1.9vw,27px);line-height:1.3;max-width:34ch;font-weight:500}
 </style>
 </head>
 <body>
@@ -504,9 +589,9 @@ details p+p{margin-top:-14px}
 <nav>
   <a class="logo" href="#top" aria-label="Arlo Intros, home">ARLO<sup>(INTROS)</sup></a>
   <ul class="mono">
-    <li><a href="#filter">The filter</a></li>
-    <li><a href="#method">Method</a></li>
-    <li><a href="#standard">The standard</a></li>
+    <li><a href="#method">How it works</a></li>
+    <li><a href="#guarantee">Guarantee</a></li>
+    <li><a href="#options">Options</a></li>
     <li><a href="#who">Who</a></li>
     <li><a href="#faq">Questions</a></li>
   </ul>
@@ -528,131 +613,78 @@ details p+p{margin-top:-14px}
   </h1>
   </div>
   <div class="hero-foot">
-    <div></div>
-    <div><div class="hero-cta"><a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book A Call <span class="arr">↗</span></a></div></div>
+    <div><p class="hero-sub">We email business owners for you and book the ones who fit onto your calendar.</p></div>
+    <div>
+      <div class="hero-cta"><a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book A Call <span class="arr">↗</span></a></div>
+    </div>
   </div>
 </header>
 
-<div class="sheet" id="sheet" aria-label="Sample call sheet">
-  <div class="sheet-head mono"><span>Call sheet / week 00</span><span>Sample</span></div>
-  <div class="row h"><div>Slot</div><div>Who</div><div>Needs</div><div>Screen</div><div>Status</div></div>
-  <div class="row e"><div>Tue 10:30</div><div class="who">Owner, 22-person mechanical contractor</div><div>Monthly books + tax</div><div class="checks">✓✓✓✓✓</div><div><span class="stamp">Booked</span></div></div>
-  <div class="row e"><div>Wed 14:00</div><div class="who">Founder, 9-person software company</div><div>Outsourced accounting</div><div class="checks">✓✓✓✓✓</div><div><span class="stamp">Booked</span></div></div>
-  <div class="row e"><div>Thu 09:15</div><div class="who">Owner, 3-location dental group</div><div>Controller + CFO</div><div class="checks">✓✓✓✓✓</div><div><span class="stamp">Booked</span></div></div>
-  <div class="row e out"><div>—</div><div class="who">Individual, W-2 only</div><div>One return</div><div class="checks">✕</div><div><span class="stamp">Screened out</span></div></div>
-</div>
-<p class="sheet-note mono">Illustration of what lands on your calendar. Not client data.</p>
-
-
-<section class="dark" id="filter">
-  <div class="sec-head mono"><span>01 / The filter</span><span>A filter, not a firehose</span></div>
-  <div class="filter-top">
-    <h2 class="display h2l"><span class="line"><span>Most get</span></span><span class="line"><span>crossed out.</span></span></h2>
-    <p class="filter-lead rv">Most inquiries aren't worth a call: price shoppers, tax-only walk-ins, people below your minimum. So we don't send you more inquiries. We email business owners for you, then <em>cross out everyone who doesn't fit.</em></p>
-    <div class="count"><span class="mono">Replies → calls</span><b>40 <i>→</i> <span id="fits">0</span></b></div>
-  </div>
-  <div class="dial">
-    <label class="mono" for="min">↔ Drag your minimum</label>
-    <input type="range" id="min" min="500" max="5000" step="100" value="2000" aria-label="Your minimum monthly fee">
-    <output id="minv" for="min">$2,000<small>/ MO</small></output>
-  </div>
-  <div class="grid" id="grid" aria-label="Forty replies, screened"></div>
-  <div class="filter-foot">
-    <p class="rv">We do the crossing out so a partner doesn't have to. What's left is a short list of owners who know roughly what your work costs and still want the call.</p>
-    <p class="mono">Illustration of the screen.<br>Not a forecast of volume.</p>
-  </div>
-</section>
-
 <section id="method">
-  <div class="sec-head mono"><span>02 / How it works</span><span>Who does what</span></div>
+  <div class="sec-head mono"><span>01 / How it works</span><span>Book a call to delivery</span></div>
   <div class="tacc-top">
-    <h2 class="display h2l"><span class="line"><span>You close.</span></span><span class="line"><span class="blue">We do the rest.</span></span></h2>
-    <p class="rv">Done for you means done. Here is the whole job, and who does each part.</p>
+    <h2 class="display h2l"><span class="line"><span>The 4-Step</span></span><span class="line"><span class="blue">Process.</span></span></h2>
+    <p class="rv">You close. We do the rest.</p>
   </div>
-  <div class="tacc">
-    <div>
-      <h3><span>Arlo / we do</span><span>8 entries</span></h3>
-      <ol>
-        <li><span class="mono">01</span><div><b>Domains and inboxes</b><small>Ours, never your firm's. Bought, set up and warmed.</small></div></li>
-        <li><span class="mono">02</span><div><b>The list</b><small>Owners of contractors, medical practices, real estate firms and the like. Your niches, your states.</small></div></li>
-        <li><span class="mono">03</span><div><b>The emails</b><small>Written in plain language, for your approval.</small></div></li>
-        <li><span class="mono">04</span><div><b>Sending and follow-ups</b><small>Paced so they land in the inbox, not in spam.</small></div></li>
-        <li><span class="mono">05</span><div><b>Every reply</b><small>Answered by us. You never manage an outreach inbox.</small></div></li>
-        <li><span class="mono">06</span><div><b>The screen</b><small>Your five checks, before anyone gets a slot.</small></div></li>
-        <li><span class="mono">07</span><div><b>The booking</b><small>Straight onto your calendar.</small></div></li>
-        <li><span class="mono">08</span><div><b>The intro note</b><small>Who they are, why now, and what they've heard.</small></div></li>
-      </ol>
-    </div>
-    <div class="you">
-      <h3><span>Your firm / you do</span><span>3 entries</span></h3>
-      <ol>
-        <li><span class="mono">01</span><div><b>One onboarding call</b><small>Thirty minutes: your minimum, your niches, your states.</small></div></li>
-        <li><span class="mono">02</span><div><b>Approve the copy and the list</b><small>Nothing sends before you do.</small></div></li>
-        <li><span class="mono">03</span><div><b>Take the calls</b><small>And close the ones you want.</small></div></li>
-      </ol>
-      <p class="thatsit display" aria-hidden="true">That's it.</p>
-    </div>
-  </div>
-</section>
-
-<section id="standard">
-  <div class="sec-head mono"><span>03 / The standard</span><span>What counts as a call</span></div>
-  <div class="std2">
-    <div class="std-a">
-      <h2 class="display h2l"><span class="line"><span>Five checks.</span></span><span class="line"><span class="blue">Or it's free.</span></span></h2>
-      <p class="std-p rv">A call that starts with a cold email has less trust behind it than a referral. So every call has to pass five checks before it reaches your calendar. Miss one and you don't pay.</p>
-      <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>The decision maker</h4><p>The owner who picks the firm is on the call. Not an assistant collecting quotes.</p></div></div>
-      <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>A real business</h4><p>An operating company with ongoing work, in an industry you serve. Not a one-off personal return.</p></div></div>
-      <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>Above your minimum</h4><p>They've heard your rough monthly fee before they book, and they still want the call. Price shoppers don't get through.</p></div></div>
-      <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>Work you want more of</h4><p>Monthly books, outsourced accounting, advisory or CFO work. You choose what we book for.</p></div></div>
-      <div class="chk"><div class="box"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></div><div><h4>They show up</h4><p>A no-show doesn't count. You never pay for an empty slot.</p></div></div>
-      <div class="free"><b>Doesn't fit? That call is free.</b><a class="btn ghost" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener" style="color:#F2F2F0;border-color:#F2F2F0">Set your bar <span class="arr">↗</span></a></div>
-    </div>
-    <div class="std-b">
-      <h3 class="display">Every call comes<br>with a note.</h3>
-      <p class="rv">Before you dial in, you know who they are, what broke, what they want, and that they've already heard your range.</p>
-      <div class="ticket-wrap" id="tw">
-      <div class="ticket" id="ticket">
-        <div class="t-head"><b>ARLO</b><span class="mono">Intro note / sample</span></div>
-        <div class="t-row"><span>Who</span><b>Owner, mechanical contractor</b></div>
-        <div class="t-row"><span>Size</span><b>22 staff · 2 entities · Texas</b></div>
-        <div class="t-row"><span>Why now</span><b>Bookkeeper left in March. Books are four months behind.</b></div>
-        <div class="t-row"><span>Wants</span><b>Monthly close and tax, with one firm</b></div>
-        <div class="t-row"><span>Heard your range</span><b>$1,800 to $2,400 a month. <u>Still wants the call.</u></b></div>
-        <div class="t-row"><span>Booked</span><b>Tue 10:30 · 20 min</b></div>
-        <div class="t-foot"><span class="mono">Checks 5/5</span><span class="bars"></span><span class="stampq">Qualified</span></div>
-      </div>
-    </div>
-    </div>
+  <div class="steps4">
+    <div class="st4 rv"><div class="st4-top"><span class="num">01</span></div><h3>Book a call</h3><p>A short call to see whether we're a fit and to understand where the firm is today.</p></div>
+    <div class="st4 rv"><div class="st4-top"><span class="num">02</span></div><h3>Onboarding</h3><p>One call: your minimum, your niches, your states. Then you approve the copy and the list.</p></div>
+    <div class="st4 rv"><div class="st4-top"><span class="num">03</span></div><h3>Launch time</h3><p>We send from our own domains, never your firm's, and answer every reply. About two weeks from onboarding to the first emails.</p></div>
+    <div class="st4 rv"><div class="st4-top"><span class="num">04</span></div><h3>Delivery of qualified calls</h3><p>Every owner is screened, booked straight onto your calendar, and comes with a short note. You take the calls.</p></div>
   </div>
 </section>
 
 <section class="dark" id="guarantee">
-  <div class="sec-head mono"><span>04 / The guarantee</span><span>Or you don't pay</span></div>
-  <h2 class="display h2l g-h"><span class="line"><span>We'll Guarantee You <span style="white-space:nowrap">8-20</span></span></span><span class="line"><span>Booked Sales Calls Every 30 Days</span></span><span class="line"><span>Completely Done For You,</span></span><span class="line"><span class="blue">Or You Don't Pay.</span></span></h2>
-  <div class="hero-cta"><a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book A Call <span class="arr">↗</span></a></div>
+  <div class="sec-head mono"><span>02 / Our results-based guarantee</span><span>Or you don't pay</span></div>
+  <div class="gwrap">
+    <div class="gnum display" aria-hidden="true">8–20</div>
+    <div class="gtxt">
+      <p class="mono">We'll guarantee you</p>
+      <h2 class="display h2l g-h" aria-label="We'll guarantee you 8-20 booked sales calls every 30 days completely done for you, or you don't pay."><span class="line"><span>Booked Sales Calls</span></span><span class="line"><span>Every 30 Days,</span></span><span class="line"><span>Completely Done For You,</span></span><span class="line"><span class="blue">Or You Don't Pay.</span></span></h2>
+      <div class="hero-cta"><a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book A Call <span class="arr">↗</span></a></div>
+    </div>
+  </div>
+  <div class="q5">
+    <p class="mono q5-h">What counts as a qualified call</p>
+    <ul>
+      <li><span class="bx"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span><b>The decision maker</b><small>The owner who picks the firm is on the call.</small></li>
+      <li><span class="bx"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span><b>A real business</b><small>An operating company in an industry you serve.</small></li>
+      <li><span class="bx"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span><b>Above your minimum</b><small>They've heard your rough fee and still want the call.</small></li>
+      <li><span class="bx"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span><b>Work you want more of</b><small>You choose what we book for.</small></li>
+      <li><span class="bx"><svg viewBox="0 0 24 24"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span><b>They show up</b><small>A no-show is free.</small></li>
+    </ul>
+    <p class="q5-f">Miss one and you don't pay for that call.</p>
+  </div>
 </section>
 
-<section id="math">
-  <div class="sec-head mono"><span>05 / The math</span><span>Why a call is worth paying for</span></div>
-  <div class="math">
-    <div>
-      <h2 class="display h2l"><span class="line"><span>Run your</span></span><span class="line"><span>own</span></span><span class="line"><span class="blue">numbers.</span></span></h2>
-      <div class="knob"><label class="mono" for="fee"><span>Monthly fee of a client who fits</span><output id="feev" for="fee">$2,000</output></label><input type="range" id="fee" min="500" max="10000" step="100" value="2000"></div>
-      <div class="knob"><label class="mono" for="yrs"><span>Years they stay</span><output id="yrsv" for="yrs">3</output></label><input type="range" id="yrs" min="1" max="10" step="1" value="3"></div>
-      <div class="knob"><label class="mono" for="cpc"><span>Calls it takes you to win one</span><output id="cpcv" for="cpc">4</output></label><input type="range" id="cpc" min="2" max="10" step="1" value="4"></div>
+<section id="options">
+  <div class="sec-head mono"><span>03 / Two options</span><span>In house, or with us</span></div>
+  <h2 class="display h2l opt-h"><span class="line"><span>Option 1 <span class="blue">vs. Option 2.</span></span></span></h2>
+  <div class="opts">
+    <div class="opt no">
+      <p class="mono lab">Option 1</p>
+      <h3 class="display">Do this in house</h3>
+      <ul>
+        <li><span class="mk">✕</span><div>6 months of trial and error<small>To learn the domains, inboxes, warm-up, lists and copy.</small></div></li>
+        <li><span class="mk">✕</span><div>Hours every day managing it<small>Someone has to answer every reply and chase every booking.</small></div></li>
+        <li><span class="mk">✕</span><div>A full-time hire<small>Salary and benefits, whether the calls fit or not.</small></div></li>
+      </ul>
     </div>
-    <div class="result rv">
-      <span class="mono">Total fees from one client who fits</span>
-      <b id="ltv">$72,000</b>
-      <div class="per"><span class="mono">What each qualified call is worth to you</span><strong id="perc">$18,000</strong></div>
-      <p class="mono note">Your numbers, plain arithmetic. Not a promise of results.</p>
+    <div class="opt yes">
+      <p class="mono lab">Option 2</p>
+      <h3 class="display">Partner with us</h3>
+      <ul>
+        <li><span class="mk">✓</span><div>2 to 3 new clients every month<small>A predictable channel on top of your referrals.</small></div></li>
+        <li><span class="mk">✓</span><div>Qualified calls on your calendar<small>Completely done for you.</small></div></li>
+        <li><span class="mk">✓</span><div>Your hours stay on client work<small>You take the calls. We do the rest.</small></div></li>
+      </ul>
+      <a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book A Call <span class="arr">↗</span></a>
     </div>
   </div>
 </section>
 
-<section id="who" style="padding-top:0">
-  <div class="sec-head mono"><span>06 / Who's behind it</span><span>Who runs your campaign</span></div>
+<section id="who">
+  <div class="sec-head mono"><span>04 / Who's behind it</span><span>Who runs your campaign</span></div>
   <div class="about">
     <figure class="portrait rv"><img src="assets/brian.jpg" alt="Brian Liu, founder of Arlo" loading="lazy"></figure>
     <div>
@@ -673,26 +705,22 @@ details p+p{margin-top:-14px}
 </section>
 
 <section id="faq" style="padding-top:0">
-  <div class="sec-head mono"><span>07 / Questions</span><span>The ones partners ask</span></div>
+  <div class="sec-head mono"><span>05 / Questions</span><span>The ones partners ask</span></div>
   <details><summary><span class="n">Q.01</span>Is this for a firm like ours?<span class="pm">+</span></summary><p>It's built for CPA firms, bookkeeping firms, outsourced accounting firms and fractional CFO firms, roughly 3 to 50 people, that want more business owners as clients on a monthly fee. It isn't for practices that mainly want individual tax returns. It sits on top of your referrals, not in place of them.</p></details>
-  <details><summary><span class="n">Q.02</span>We're at capacity, and tax season is coming.<span class="pm">+</span></summary><p>Most good firms are. This isn't more clients, it's better ones: owners above your minimum, so you can let go of the ones you'd rather not keep. We cap the calls at what you can take, and we stay quiet in the weeks you tell us to.</p></details>
-  <details><summary><span class="n">Q.03</span>What do you need from us?<span class="pm">+</span></summary><p>A 30-minute onboarding call, your approval on the copy and the list, and a calendar link. After that we run the campaigns, answer every reply and book the calls. You take them.</p></details>
-  <details><summary><span class="n">Q.04</span>How soon do calls start?<span class="pm">+</span></summary><p>Plan on about two weeks from the onboarding call to the first emails. The list gets built, the copy gets written, and nothing sends until you've approved it. Calls follow replies.</p></details>
-  <details><summary><span class="n">Q.05</span>Won't cold email hurt our name?<span class="pm">+</span></summary><p>It goes out from Arlo's domains, never yours. You approve the copy and the list first. The tone is short, plain and specific, the way one professional writes to another.</p></details>
-  <details><summary><span class="n">Q.06</span>We are doing a lot of inbound/referral business right now. Is there value in this for me?<span class="pm">+</span></summary><p>Absolutely! If you are already getting a ton of traction without marketing, your service or offer is stellar.</p><p>The next thing we need to tackle is predictability and outreach – a well-oiled machine that we can predictably set up for you.</p></details>
-  <details><summary><span class="n">Q.07</span>What if the lead isn't qualified?<span class="pm">+</span></summary><p>Cold email leads are different from your typical lead. These leads are highly qualified as we target decision-makers who fit your ideal client profile.</p><p>Before we start working together, we will map out your dream customer and build a clear client avatar. We will only reach out to prospects that fit the agreed-upon criteria. And a call that misses any of the five checks is free.</p></details>
-  <details><summary><span class="n">Q.08</span>What if the prospects don't show up?<span class="pm">+</span></summary><p>If your prospect doesn't show up, you can simply let us know, and we will put them in a separate campaign dedicated to re-booking them on your calendar. If an appointment is a no-show, you don't pay.</p></details>
-  <details><summary><span class="n">Q.09</span>How much does this cost?<span class="pm">+</span></summary><p>The specific costs for our consultancy depend on factors like LTV, closing rate, and targeting.</p></details>
+  <details><summary><span class="n">Q.02</span>How much does this cost?<span class="pm">+</span></summary><p>The specific costs for our consultancy depend on factors like LTV, closing rate, and targeting.</p></details>
+  <details><summary><span class="n">Q.03</span>Most of our clients come from referrals. Is this worth it for us?<span class="pm">+</span></summary><p>Yes. Steady referrals mean your work is good. What they don't give you is control over how many come in, or what kind. This sits on top of your referrals, not in place of them.</p></details>
+  <details><summary><span class="n">Q.04</span>What if a call isn't qualified?<span class="pm">+</span></summary><p>Then it's free. Before we start, we agree on exactly who you want: industry, size, the work, and your minimum fee. Every call has to pass the five checks, and you don't pay for one that misses.</p></details>
+  <details><summary><span class="n">Q.05</span>What if they don't show up?<span class="pm">+</span></summary><p>A no-show is free. Tell us, and we follow up to get them back on your calendar.</p></details>
+  <details><summary><span class="n">Q.06</span>What do you need from us?<span class="pm">+</span></summary><p>A 30-minute onboarding call, your approval on the copy and the list, and a calendar link. After that we run the campaigns, answer every reply and book the calls. You take them.</p></details>
+  <details><summary><span class="n">Q.07</span>Do you send from our email and domain?<span class="pm">+</span></summary><p>Never. Everything goes out from Arlo's own domains and inboxes, and we answer every reply. You never manage an outreach inbox.</p></details>
+  <details><summary><span class="n">Q.08</span>Do we see the emails before they go out?<span class="pm">+</span></summary><p>Yes. You approve the copy and the list first. The tone is short, plain and specific, the way one professional writes to another.</p></details>
+  <details><summary><span class="n">Q.09</span>We're at capacity, and tax season is coming.<span class="pm">+</span></summary><p>Most good firms are. This isn't more clients, it's better ones: owners above your minimum, so you can let go of the ones you'd rather not keep. We cap the calls at what you can take, and we stay quiet in the weeks you tell us to.</p></details>
 </section>
 
 <section class="cta" id="book">
-  <div class="sec-head mono"><span>08 / Next</span><span>30 minutes, no deck</span></div>
-  <h2 class="display h2l"><span class="line"><span>Let's talk.</span></span></h2>
+  <div class="sec-head mono"><span>06 / Next</span></div>
+  <h2 class="display h2l"><span class="line"><span>Book a call.</span></span></h2>
   <div class="cta-row">
-    <div>
-      <p>Tell me your minimum and the client you'd clone. I'll tell you honestly whether I can find more of them.</p>
-      <a class="mono mail" href="mailto:brian@arlointros.com">brian@arlointros.com</a>
-    </div>
     <a class="btn" data-book href="https://cal.com/arlointros/intro" target="_blank" rel="noopener">Book A Call <span class="arr">↗</span></a>
   </div>
 </section>
@@ -730,9 +758,7 @@ $("tax").innerHTML = (busy ? "Busy season · " : "") + `April 15 in <b>${days}</
 // reveals
 document.querySelectorAll(".rv").forEach(el => once(el, e => e.classList.add("in"), .2));
 document.querySelectorAll(".h2l").forEach(el => once(el, e => e.classList.add("in"), .4));
-once($("sheet"), el => el.querySelectorAll(".row.e").forEach((r, i) => setTimeout(() => r.classList.add("in"), 250 + i * 520)), .25);
 document.querySelectorAll(".chk").forEach(c => once(c, el => el.classList.add("in"), .7));
-once($("tw"), el => el.classList.add("in"), .5);
 
 // inbox strike-through
 if ($("inbox")) once($("inbox"), el => { const m = [...el.querySelectorAll(".msg")]; m.forEach((x, i) => setTimeout(() => x.classList.add(x.classList.contains("keep") ? "on" : "x"), 350 + i * 420)); }, .45);
@@ -764,39 +790,6 @@ onScroll();
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("act", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin: "-45% 0px -50% 0px"});
 document.querySelectorAll("section[id]").forEach(s => spy.observe(s));
 
-// filter grid with a draggable minimum
-const grid = $("grid"), minIn = $("min"), minOut = $("minv"), fitsEl = $("fits");
-const fixed = ["Not the owner","Tax-only","Wrong state","One return","Out of niche","Walk-in","Wants it free"];
-const budgets = {2:1400, 5:3000, 9:500, 12:2400, 16:900, 19:5500, 23:350, 26:2000, 29:1100, 33:4000, 36:700, 38:1700};
-const k = n => "$" + (n >= 1000 ? (n / 1000).toFixed(n % 1000 ? 1 : 0) + "K" : n);
-for (let i = 0; i < 40; i++) {
-  const c = document.createElement("div"); c.className = "cell"; const b = budgets[i];
-  c.innerHTML = `<span class="top"><span><i class="lbl">Reply </i>${String(i + 1).padStart(3, "0")}</span>${b ? `<em>${k(b)}/mo</em>` : ""}</span><small>${b ? "" : fixed[(i * 5 + 2) % fixed.length]}</small>`;
-  if (b) c.dataset.b = b; grid.append(c);
-}
-const cells = [...grid.children];
-const apply = () => {
-  const m = +minIn.value; let n = 0;
-  minOut.innerHTML = "$" + m.toLocaleString("en-US") + "<small>/ MO</small>";
-  cells.forEach(c => { if (!c.dataset.b) return; const ok = +c.dataset.b >= m; n += ok; c.classList.toggle("yes", ok); c.classList.toggle("no", !ok); c.querySelector("small").textContent = ok ? "Fits → booked" : "Below minimum"; });
-  fitsEl.textContent = n;
-};
-minIn.addEventListener("input", apply);
-once(grid, () => {
-  const order = cells.map((c, i) => i).filter(i => !cells[i].dataset.b).sort((a, b) => ((a * 13) % 37) - ((b * 13) % 37));
-  order.forEach((idx, j) => setTimeout(() => cells[idx].classList.add("no"), 250 + j * 55));
-  setTimeout(apply, 250 + order.length * 55 + 200);
-}, .25);
-
-// the math: three sliders, plain arithmetic
-const fee = $("fee"), yrs = $("yrs"), cpc = $("cpc"); let feeTouched = false;
-const money = n => "$" + Math.round(n).toLocaleString("en-US");
-const calc = () => { const f = +fee.value, y = +yrs.value, c = +cpc.value; $("feev").textContent = money(f); $("yrsv").textContent = y; $("cpcv").textContent = c; $("ltv").textContent = money(f * 12 * y); $("perc").textContent = money(f * 12 * y / c); };
-[fee, yrs, cpc].forEach(el => el.addEventListener("input", calc));
-fee.addEventListener("input", () => { feeTouched = true; });
-minIn.addEventListener("input", () => { if (!feeTouched) { fee.value = minIn.value; calc(); } });
-calc();
-
 if (fine) {
   // headline letters widen near the cursor (variable font width axis)
   const h1 = $("h1");
@@ -813,11 +806,6 @@ if (fine) {
     b.addEventListener("mousemove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
     b.addEventListener("mouseleave", () => { b.style.transform = ""; });
   });
-
-  // ticket tilt
-  const tw = $("tw"), ticket = $("ticket");
-  tw.addEventListener("mousemove", e => { const r = tw.getBoundingClientRect(); const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5; ticket.style.transform = `rotate(-1deg) rotateY(${px * 12}deg) rotateX(${-py * 10}deg)`; });
-  tw.addEventListener("mouseleave", () => { ticket.style.transform = ""; });
 
   // cursor
   const cur = $("cur"); let x = 0, y = 0, tx = 0, ty = 0;
@@ -843,7 +831,7 @@ if (fine) {
     on();
     var nav = document.querySelector("nav").offsetHeight, tick = 0;
     document.documentElement.style.setProperty("--navh", nav + "px");
-    els.forEach(function(s){ var page = innerHeight - nav - (s === hero ? tick : 0), h = s.getBoundingClientRect().height; if (h > page + 1) { var z = Math.max(.72, page / h); for (var i = 0; i < 4; i++) { s.style.zoom = z; s.style.minHeight = (page / z) + "px"; var hh = s.getBoundingClientRect().height; if (hh <= page + 1 || z <= .72) break; z = Math.max(.72, z * page / hh); } } });
+    els.forEach(function(s){ if (s.hasAttribute("data-nofit")) return; var page = innerHeight - nav - (s === hero ? tick : 0), h = s.getBoundingClientRect().height; if (h > page + 1) { var z = Math.max(.72, page / h); for (var i = 0; i < 4; i++) { s.style.zoom = z; s.style.minHeight = (page / z) + "px"; var hh = s.getBoundingClientRect().height; if (hh <= page + 1 || z <= .72) break; z = Math.max(.72, z * page / hh); } } });
   }
   var t; function later(){ clearTimeout(t); t = setTimeout(fit, 140); }
   fit(); addEventListener("resize", later); addEventListener("load", later);
