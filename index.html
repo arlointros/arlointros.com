@@ -593,8 +593,15 @@ details p+p{margin-top:-14px}
 .rp-top{margin-bottom:clamp(24px,4vh,44px)}
 .rp-top h2{font-size:clamp(2.1rem,7vw,7.6rem);margin-bottom:clamp(14px,2.2vh,22px)}
 .rp-top p{font-size:clamp(18px,1.6vw,24px);color:rgba(242,242,240,.84)}
-.rp-wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative;z-index:41}
-.rp{background:#fff;color:var(--ink);display:flex;flex-direction:column;padding:18px 20px 20px}
+.rp-sub{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:48px}
+.rp-nav{display:flex;gap:8px}
+.rp-nav button{width:48px;height:48px;border:1px solid var(--paper);background:transparent;color:var(--paper);font:500 20px/1 var(--mono);cursor:pointer;transition:background .25s,border-color .25s,opacity .25s}
+.rp-nav button:hover:not(:disabled){background:var(--blue);border-color:var(--blue)}
+.rp-nav button:disabled{opacity:.3;cursor:default}
+.rp-wall{--n:4.35;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px*3)/var(--n));gap:16px;position:relative;z-index:41;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad)}
+.rp-wall::-webkit-scrollbar{display:none}
+.rp-wall:focus-visible{outline:2px solid var(--blue-l);outline-offset:6px}
+.rp{scroll-snap-align:start;min-width:0;background:#fff;color:var(--ink);display:flex;flex-direction:column;padding:18px 20px 20px}
 .rp-h{font-size:14.5px;color:#6c6c69;white-space:nowrap;overflow:hidden;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .bk{display:inline-block;height:1em;background:var(--ink);vertical-align:-.13em;margin-left:4px}
 .rp blockquote{flex:1;padding:16px 0 26px;font-weight:500;font-size:clamp(19px,1.5vw,23px);line-height:1.3;text-wrap:pretty}
@@ -602,8 +609,8 @@ details p+p{margin-top:-14px}
 .rp figcaption b{display:block;margin-top:3px;font-weight:700;font-size:16.5px;color:var(--blue)}
 .rp-end{margin-top:clamp(24px,4vh,44px);font-size:clamp(22px,2.2vw,34px);line-height:1.2;font-weight:500}
 .rp-end b{font-weight:800;color:var(--blue-l)}
-@media (max-width:1100px){nav ul{gap:20px}.rp-wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:860px){.rp-top h2{font-size:clamp(1.7rem,9.1vw,5rem)}.rp-wall{grid-template-columns:minmax(0,1fr);gap:12px}.rp blockquote{padding:12px 0 16px;font-size:20px}}
+@media (max-width:1100px){nav ul{gap:20px}.rp-wall{--n:2.35;grid-auto-columns:calc((100% - 16px*2)/var(--n))}}
+@media (max-width:860px){.rp-top h2{font-size:clamp(1.7rem,9.1vw,5rem)}.rp-wall{grid-auto-columns:82%;gap:12px}.rp blockquote{font-size:20px}.rp-nav{display:none}.rp-sub{min-height:0}}
 </style>
 </head>
 <body>
@@ -663,9 +670,9 @@ details p+p{margin-top:-14px}
   <div class="sec-head mono"><span>02 / Real replies</span><span>December 2026</span></div>
   <div class="rp-top">
     <h2 class="display h2l"><span class="line"><span>What accounting firms</span></span><span class="line"><span class="bl">say when we email them.</span></span></h2>
-    <p>Real replies to our emails.</p>
+    <div class="rp-sub"><p>Real replies to our emails.</p><div class="rp-nav"><button type="button" id="rpPrev" aria-label="Earlier replies" disabled>←</button><button type="button" id="rpNext" aria-label="More replies">→</button></div></div>
   </div>
-  <div class="rp-wall rv">
+  <div class="rp-wall rv" id="rpw" tabindex="0" role="region" aria-label="Real replies, scroll sideways for more">
     <figure class="rp">
       <p class="rp-h">From <i class="bk" style="width:7.5em"></i><span class="vh">name hidden</span></p>
       <blockquote>Happy to have your email in my inbox. [&hellip;] Please tell me how you do it, show me the magic.</blockquote>
@@ -685,6 +692,36 @@ details p+p{margin-top:-14px}
       <p class="rp-h">From <i class="bk" style="width:6.5em"></i><span class="vh">name hidden</span></p>
       <blockquote>I accepted the invite. See you tomorrow.</blockquote>
       <figcaption>Bookkeeping firm, Kentucky<b>Booked a call with us</b></figcaption>
+    </figure>
+    <figure class="rp">
+      <p class="rp-h">From <i class="bk" style="width:7em"></i><span class="vh">name hidden</span></p>
+      <blockquote>Thank you for reaching out. I'm open to learning more about your approach.</blockquote>
+      <figcaption>Bookkeeping firm, Wisconsin<b>Booked a call with us</b></figcaption>
+    </figure>
+    <figure class="rp">
+      <p class="rp-h">From <i class="bk" style="width:5.5em"></i><span class="vh">name hidden</span></p>
+      <blockquote>Absolutely, I'd be happy to discuss.</blockquote>
+      <figcaption>CPA firm, Illinois<b>Booked a call with us</b></figcaption>
+    </figure>
+    <figure class="rp">
+      <p class="rp-h">From <i class="bk" style="width:8em"></i><span class="vh">name hidden</span></p>
+      <blockquote>iAm looking for more clients.</blockquote>
+      <figcaption>Bookkeeping firm, Utah<b>Booked a call with us</b></figcaption>
+    </figure>
+    <figure class="rp">
+      <p class="rp-h">From <i class="bk" style="width:6em"></i><span class="vh">name hidden</span></p>
+      <blockquote>Sounds interesting. Wednesday, December 23 at 4:30 PM PT works for me.</blockquote>
+      <figcaption>Bookkeeping firm, Washington<b>Booked a call with us</b></figcaption>
+    </figure>
+    <figure class="rp">
+      <p class="rp-h">From <i class="bk" style="width:7em"></i><span class="vh">name hidden</span></p>
+      <blockquote>Yes sure. Open to learn more.</blockquote>
+      <figcaption>Bookkeeping firm, New York<b>Booked a call with us</b></figcaption>
+    </figure>
+    <figure class="rp">
+      <p class="rp-h">From <i class="bk" style="width:7.5em"></i><span class="vh">name hidden</span></p>
+      <blockquote>January 5 at 3:30 pm works fine.</blockquote>
+      <figcaption>Tax firm, Colorado<b>Booked a call with us</b></figcaption>
     </figure>
   </div>
   <p class="rp-end"><b>26 firms</b> booked a call with us in December.</p>
@@ -822,6 +859,12 @@ $("tax").innerHTML = (busy ? "Busy season · " : "") + `April 15 in <b>${days}</
 document.querySelectorAll(".rv").forEach(el => once(el, e => e.classList.add("in"), .2));
 document.querySelectorAll(".h2l").forEach(el => once(el, e => e.classList.add("in"), .4));
 document.querySelectorAll(".chk").forEach(c => once(c, el => el.classList.add("in"), .7));
+// replies: arrows for the sideways row
+{ const w = $("rpw"), p = $("rpPrev"), n = $("rpNext");
+  const sync = () => { p.disabled = w.scrollLeft < 8; n.disabled = w.scrollLeft > w.scrollWidth - w.clientWidth - 8; };
+  const go = d => { const step = w.children[1].offsetLeft - w.children[0].offsetLeft; w.scrollBy({left: d * step * Math.max(1, Math.floor(w.clientWidth / step) - 1), behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"}); };
+  p.addEventListener("click", () => go(-1)); n.addEventListener("click", () => go(1));
+  w.addEventListener("scroll", sync, {passive: true}); addEventListener("resize", sync); sync(); }
 once($("tw"), el => el.classList.add("in"), .5);
 
 // inbox strike-through
